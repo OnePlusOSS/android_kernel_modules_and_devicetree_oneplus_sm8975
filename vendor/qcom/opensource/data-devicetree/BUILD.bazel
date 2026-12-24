@@ -1,0 +1,24 @@
+load("@rules_devicetree//devicetree:devicetree_library.bzl", "devicetree_library")
+load(":define_targets.bzl", "define_all_targets")
+
+devicetree_library(
+    name = "all_data_dtsi",
+    hdrs = glob(["**/*.dtsi"]),
+    includes = [
+        ".",
+    ],
+    deps = [
+        "//vendor/qcom/opensource/dataipa:dataipa_dt_headers",
+        "//vendor/qcom/opensource/data-kernel/drivers/smem-mailbox:smem_mailbox_dt_headers",
+        "//vendor/qcom/opensource/datarmnet:datarmnet_dt_headers",
+        "//vendor/qcom/opensource/datarmnet-ext/aps:datarmnet_ext_dt_headers",
+        "//vendor/qcom/opensource/datarmnet-ext/mem:datarmnet_ext_mem_dt_headers",
+        "//vendor/qcom/opensource/datarmnet-ext/offload:datarmnet_ext_offload_dt_headers",
+        "//vendor/qcom/opensource/datarmnet-ext/perf:datarmnet_ext_perf_dt_headers",
+        "//vendor/qcom/opensource/datarmnet-ext/shs:datarmnet_ext_shs_dt_headers",
+        "//vendor/qcom/opensource/datarmnet-ext/wlan:datarmnet_ext_wlan_dt_headers",
+        "//soc-repo:dt_includes",
+    ],
+)
+
+define_all_targets()

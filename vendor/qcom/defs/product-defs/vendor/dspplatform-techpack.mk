@@ -1,0 +1,1 @@
+../../../opensource/dsp-kernel/dspplatform-techpack.mk

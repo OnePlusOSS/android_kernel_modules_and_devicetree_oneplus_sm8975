@@ -1,0 +1,158 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# UFCS OPLUS 曲线 OCPD — 与 tmp/dts/ufcs.dtsi 中 ufcs_charge_oplus_strategy 同形（可读分层，不拍平）。
+# 内核符号路径：ufcs.ufcs_charge_oplus_strategy.ufcs_charge_oplus_strategy
+
+ocpd_version: "1.0"
+
+module:
+  name: ufcs
+  description: "UFCS充电模块，负责UFCS快充相关功能，处于UFCS的应用层"
+  owner: "胡启航"
+  version: "1.0"
+  node_name: "oplus,charger-ocps"
+  label: "oplus_ufcs_charge"
+  compatible: "oplus,charger-ocps"
+
+imports: []
+
+constants:
+  CURVE_EXIT:
+    type: uint32
+    value: 1
+    description: "曲线 flags bit0 (1<<0)"
+    dts_macro: true
+  CURVE_CV:
+    type: uint32
+    value: 2
+    description: "曲线 flags bit1 (1<<1)"
+    dts_macro: true
+
+structs:
+  ufcs_puc_curve_step:
+    description: "单档曲线，对应 struct puc_strategy_data（5×int32）；OCPB 平坦化存储"
+    flatten: true
+    params:
+      target_vbus:
+        type: int32
+        description: "目标 VBUS (mV)"
+      target_vbat:
+        type: int32
+        description: "目标 VBAT (mV)"
+      target_ibus:
+        type: int32
+        description: "目标 IBUS (mA)"
+      flags:
+        type: int32
+        description: "曲线标志（exit/CV 等，与 DTS 第 4 元一致）"
+      target_time:
+        type: int32
+        description: "档位时间 (s)"
+
+  ufcs_temp_strategy_flat:
+    description: "单 SOC 段内 7 个温区曲线（每温区为 ufcs_puc_curve_step 数组）"
+    params:
+      strategy_temp_little_cold:
+        type: ufcs_puc_curve_step[]
+        dts_property: "strategy_temp_little_cold"
+        description: "5℃~12℃"
+      strategy_temp_cool:
+        type: ufcs_puc_curve_step[]
+        dts_property: "strategy_temp_cool"
+        description: "12℃~16℃"
+      strategy_temp_little_cool:
+        type: ufcs_puc_curve_step[]
+        dts_property: "strategy_temp_little_cool"
+        description: "16℃~21℃"
+      strategy_temp_little_cool_high:
+        type: ufcs_puc_curve_step[]
+        dts_property: "strategy_temp_little_cool_high"
+        description: "21℃~35℃"
+      strategy_temp_normal_low:
+        type: ufcs_puc_curve_step[]
+        dts_property: "strategy_temp_normal_low"
+        description: "35℃~44℃ low"
+      strategy_temp_normal_high:
+        type: ufcs_puc_curve_step[]
+        dts_property: "strategy_temp_normal_high"
+        description: "35℃~44℃ high"
+      strategy_temp_warm:
+        type: ufcs_puc_curve_step[]
+        dts_property: "strategy_temp_warm"
+        description: "44℃~51℃"
+
+  ufcs_charge_strategy_flat:
+    description: "与 ufcs_charge_oplus_strategy DTS 节点同形的 OCPB 策略体"
+    params:
+      temp_type:
+        type: oplus_strategy_temp_type
+        dts_property: "oplus,temp_type"
+        description: "温度源类型"
+      soc_range:
+        type: int32[]
+        dts_property: "oplus,soc_range"
+        description: "SOC 分段边界"
+      temp_range:
+        type: int32[]
+        dts_property: "oplus,temp_range"
+        description: "温区分段边界"
+      iterm:
+        type: int32[]
+        dts_property: "oplus,iterm"
+        description: "各温区 iterm"
+      strategy_soc_range_min:
+        type: ufcs_temp_strategy_flat
+        dts_property: "strategy_soc_range_min"
+        description: "0%~20%"
+      strategy_soc_range_low:
+        type: ufcs_temp_strategy_flat
+        dts_property: "strategy_soc_range_low"
+        description: "21%~35%"
+      strategy_soc_range_mid_low:
+        type: ufcs_temp_strategy_flat
+        dts_property: "strategy_soc_range_mid_low"
+        description: "36%~55%"
+      strategy_soc_range_mid:
+        type: ufcs_temp_strategy_flat
+        dts_property: "strategy_soc_range_mid"
+        description: "56%~75%"
+      strategy_soc_range_mid_high:
+        type: ufcs_temp_strategy_flat
+        dts_property: "strategy_soc_range_mid_high"
+        description: "76%~85%"
+      strategy_soc_range_high:
+        type: ufcs_temp_strategy_flat
+        dts_property: "strategy_soc_range_high"
+        description: "86%~95%"
+
+features:
+  ufcs_charge_oplus_strategy:
+    description: "私有 UFCS 快充曲线（对应 DTS ufcs_charge_oplus_strategy）"
+    default: true
+    owner: "胡启航"
+    params:
+      ufcs_charge_oplus_strategy:
+        type: ufcs_charge_strategy_flat
+        layer: ocpb
+        position: kernel
+        description: "完整策略树；OCPF 按 SOC/温区分层填写，见 devboard_ufcs_phase02.ocpf"
+
+enums:
+  oplus_strategy_temp_type:
+    description: "策略温度源（对应内核 OPLUS_STRATEGY_USE_*）"
+    values:
+      - name: USE_BATT_TEMP
+        value: 0
+        description: "电芯温度"
+        str: "OPLUS_STRATEGY_USE_BATT_TEMP"
+      - name: USE_SHELL_TEMP
+        value: 1
+        description: "壳温"
+        str: "OPLUS_STRATEGY_USE_SHELL_TEMP"
+      - name: USE_MAIN_BATT_TEMP
+        value: 2
+        description: "主电芯温度"
+        str: "OPLUS_STRATEGY_USE_MAIN_BATT_TEMP"
+      - name: USE_SUB_BATT_TEMP
+        value: 3
+        description: "副电芯温度"
+        str: "OPLUS_STRATEGY_USE_SUB_BATT_TEMP"

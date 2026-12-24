@@ -1,0 +1,79 @@
+/***************************************************************
+** Copyright (C), 2026, OPLUS Mobile Comm Corp., Ltd
+**
+** Description : diplay common config
+** Version : NA
+** Date : 2026/02/18
+** Author : Oplus Display
+******************************************************************/
+				qcom,mdss-dsi-h-right-border = <0>;
+				qcom,mdss-dsi-v-top-border = <0>;
+				qcom,mdss-dsi-v-bottom-border = <0>;
+				qcom,mdss-dsi-h-left-border = <0>;
+
+				qcom,lm-split = <636 636>;
+				qcom,compression-mode = "dsc";
+				qcom,mdss-dsc-encoders = <2>;
+				qcom,mdss-dsc-slice-height = <22>;
+				qcom,mdss-dsc-slice-width = <636>;
+				qcom,mdss-dsc-slice-per-pkt = <2>;
+				qcom,mdss-dsc-bit-per-component = <10>;
+				qcom,mdss-dsc-bit-per-pixel = <8>;
+				qcom,mdss-dsc-block-prediction-enable;
+
+				qcom,dsi-panel-date-switch-command = [
+					39 00 00 00 00 00 04 FF 5A A5 00
+				];
+				qcom,dsi-panel-btb-switch-command = [
+					39 00 00 00 00 00 04 FF 5A A5 00
+				];
+				qcom,mdss-dsi-esd-switch-page-command = [
+					39 00 00 10 00 00 04 FF 5A A5 00
+				];
+				qcom,mdss-dsi-default-switch-page-command = [
+					39 00 00 00 00 00 04 FF 5A A5 00
+				];
+				qcom,mdss-dsi-panel-info-switch-page-command = [
+					39 00 00 00 00 00 04 FF 5A A5 00
+				];
+				qcom,mdss-dsi-hbm-max-command = [
+					39 00 00 00 00 00 03 51 10 ED
+				];
+				qcom,mdss-dsi-hbm-exit-max-command = [
+					39 00 00 00 00 00 03 51 0F FE
+				];
+				qcom,mipi-err-check-page-command = [
+					39 00 00 00 00 00 04 FF 5A A5 00
+				];
+				qcom,mdss-dsi-off-command = [
+					05 00 00 00 14 00 01 28
+					05 00 00 00 BE 00 01 10
+				];
+
+				qcom,mdss-dsi-lp1-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-nolp-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-aod-off-pwm-mode2-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-panel-info-switch-page-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-timing-switch-custom-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-custom-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-pwm-switch-mode2-panel-on-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-pwm-switch-mode0-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-pwm-switch-mode2-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-timming-switch-pwm-mode2-command-state = "dsi_hs_mode";
+				qcom,mipi-err-check-page-command-state = "dsi_hs_mode";
+
+				qcom,dsi-panel-date-switch-command-state = "dsi_hs_mode";
+				qcom,dsi-panel-btb-switch-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-esd-switch-page-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-default-switch-page-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-hbm-max-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-hbm-exit-max-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-timing-switch-compensation-command-state = "dsi_hs_sync2_mode";
+				oplus,mdss-dsi-dynamic-float-te-command-state = "dsi_hs_mode";
+				oplus,mdss-dsi-dynamic-float-default-te-command-state = "dsi_hs_mode";
+
+				/* SPR CONFIG */
+				qcom,src-chroma-format = <1>;
+				qcom,src-color-space = <1>;

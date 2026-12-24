@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "art-dsp-trustedvm.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Art - TrustedVM";
+	compatible = "qcom,art";
+	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>,
+					<755 0x10000>, <760 0x10000>, <741 0x10000>, <735 0x10000>,
+					<741 0x10001>, <735 0x10001>, <761 0x10000>, <797 0x10000>;
+};

@@ -1,0 +1,328 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Copyright (c) 2020-2021, The Linux Foundation. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include <linux/types.h>
+#include <linux/of_platform.h>
+#include <linux/of.h>
+
+#include "mmrm_internal.h"
+#include "mmrm_debug.h"
+
+static struct mmrm_common_data common_pt_data[] = {
+	{
+		.key = "qcom,mmrm_clk_mgr_scheme",
+		.value = CLK_MGR_SCHEME_SW,
+	},
+};
+
+/*throttle client list is as per fdd & resource availability*/
+
+static struct mmrm_throttle_clients_data common_pt_throttle_clients_data[] = {
+	{
+		.domain = MMRM_CLIENT_DOMAIN_DISPLAY,
+		.id = 0x3d,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_VIDEO,
+		.id = 0x03,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x46,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CVP,
+		.id = 0x08,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x02,
+	},
+};
+
+static struct mmrm_throttle_clients_data common_pt_throttle_clients_data_pineapple[] = {
+	{
+		.domain = MMRM_CLIENT_DOMAIN_DISPLAY,
+		.id = 0x3d,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_VIDEO,
+		.id = 0x03,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x46,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CVP,
+		.id = 0x08,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x02,
+	},
+};
+
+static struct mmrm_throttle_clients_data common_pt_throttle_clients_data_sun[] = {
+	{
+		.domain = MMRM_CLIENT_DOMAIN_DISPLAY,
+		.id = 0x42,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_VIDEO,
+		.id = 0x03,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x45,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CVP,
+		.id = 0x03,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x4F,
+	},
+};
+
+static struct mmrm_throttle_clients_data common_pt_throttle_clients_data_canoe[] = {
+	{
+		.domain = MMRM_CLIENT_DOMAIN_DISPLAY,
+		.id = 0x44,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_VIDEO,
+		.id = 0x03,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x40,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CVP,
+		.id = 0x03,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x49,
+	},
+};
+
+static struct mmrm_throttle_clients_data common_pt_throttle_clients_data_tuna[] = {
+	{
+		.domain = MMRM_CLIENT_DOMAIN_DISPLAY,
+		.id = 0x42,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_VIDEO,
+		.id = 0x03,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x45,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CVP,
+		.id = 0x03,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x4F,
+	},
+};
+
+static struct mmrm_throttle_clients_data common_pt_throttle_clients_data_art[] = {
+	{
+		.domain = MMRM_CLIENT_DOMAIN_VIDEO,
+		.id = 0x06,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x42,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CVP,
+		.id = 0x06,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x4E,
+	},
+};
+
+static struct mmrm_throttle_clients_data common_pt_throttle_clients_data_pebble[] = {
+	{
+		.domain = MMRM_CLIENT_DOMAIN_VIDEO,
+		.id = 0x06,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x42,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CVP,
+		.id = 0x06,
+	},
+	{
+		.domain = MMRM_CLIENT_DOMAIN_CAMERA,
+		.id = 0x4E,
+	},
+};
+
+static struct mmrm_platform_data commom_pt_platform_data = {
+	.common_data = common_pt_data,
+	.common_data_length = ARRAY_SIZE(common_pt_data),
+	.throttle_clk_clients_data = common_pt_throttle_clients_data,
+	.throttle_clk_clients_data_length = ARRAY_SIZE(common_pt_throttle_clients_data),
+	.target_type = MMRM_TARGET_WAIPIO,
+};
+
+static struct mmrm_platform_data commom_pt_platform_data_pineapple = {
+	.common_data = common_pt_data,
+	.common_data_length = ARRAY_SIZE(common_pt_data),
+	.throttle_clk_clients_data = common_pt_throttle_clients_data_pineapple,
+	.throttle_clk_clients_data_length = ARRAY_SIZE(common_pt_throttle_clients_data_pineapple),
+	.target_type = MMRM_TARGET_PINEAPPLE,
+};
+
+static struct mmrm_platform_data commom_pt_platform_data_sun = {
+	.common_data = common_pt_data,
+	.common_data_length = ARRAY_SIZE(common_pt_data),
+	.throttle_clk_clients_data = common_pt_throttle_clients_data_sun,
+	.throttle_clk_clients_data_length = ARRAY_SIZE(common_pt_throttle_clients_data_sun),
+	.target_type = MMRM_TARGET_SUN,
+};
+
+static struct mmrm_platform_data commom_pt_platform_data_canoe = {
+	.common_data = common_pt_data,
+	.common_data_length = ARRAY_SIZE(common_pt_data),
+	.throttle_clk_clients_data = common_pt_throttle_clients_data_canoe,
+	.throttle_clk_clients_data_length = ARRAY_SIZE(common_pt_throttle_clients_data_canoe),
+	.target_type = MMRM_TARGET_CANOE,
+};
+
+static struct mmrm_platform_data commom_pt_platform_data_tuna = {
+	.common_data = common_pt_data,
+	.common_data_length = ARRAY_SIZE(common_pt_data),
+	.throttle_clk_clients_data = common_pt_throttle_clients_data_tuna,
+	.throttle_clk_clients_data_length = ARRAY_SIZE(common_pt_throttle_clients_data_tuna),
+	.target_type = MMRM_TARGET_TUNA,
+};
+
+static struct mmrm_platform_data commom_pt_platform_data_art = {
+	.common_data = common_pt_data,
+	.common_data_length = ARRAY_SIZE(common_pt_data),
+	.throttle_clk_clients_data = common_pt_throttle_clients_data_art,
+	.throttle_clk_clients_data_length = ARRAY_SIZE(common_pt_throttle_clients_data_art),
+	.target_type = MMRM_TARGET_ART,
+};
+
+static struct mmrm_platform_data commom_pt_platform_data_pebble = {
+	.common_data = common_pt_data,
+	.common_data_length = ARRAY_SIZE(common_pt_data),
+	.throttle_clk_clients_data = common_pt_throttle_clients_data_pebble,
+	.throttle_clk_clients_data_length = ARRAY_SIZE(common_pt_throttle_clients_data_pebble),
+	.target_type = MMRM_TARGET_PEBBLE,
+};
+
+static const struct of_device_id mmrm_dt_match[] = {
+	{
+		.compatible = "qcom,waipio-mmrm",
+		.data = &commom_pt_platform_data,
+	},
+	{
+		.compatible = "qcom,kalama-mmrm",
+		.data = &commom_pt_platform_data,
+	},
+	{
+		.compatible = "qcom,pineapple-mmrm",
+		.data = &commom_pt_platform_data_pineapple,
+	},
+	{
+		.compatible = "qcom,sun-mmrm",
+		.data = &commom_pt_platform_data_sun,
+	},
+	{
+		.compatible = "qcom,canoe-mmrm",
+		.data = &commom_pt_platform_data_canoe,
+	},
+	{
+		.compatible = "qcom,tuna-mmrm",
+		.data = &commom_pt_platform_data_tuna,
+	},
+	{
+		.compatible = "qcom,art-mmrm",
+		.data = &commom_pt_platform_data_art,
+	},
+	{
+		.compatible = "qcom,pebble-mmrm",
+		.data = &commom_pt_platform_data_pebble,
+	},
+	{},
+};
+
+struct mmrm_platform_data *mmrm_get_platform_data(struct device *dev)
+{
+	struct mmrm_platform_data *platform_data = NULL;
+	const struct of_device_id *match;
+
+	match = of_match_node(mmrm_dt_match, dev->of_node);
+	if (match)
+		platform_data = (struct mmrm_platform_data *)match->data;
+
+	if (!platform_data)
+		goto exit;
+
+	/* add additional config checks for platform data */
+
+exit:
+	return platform_data;
+}
+
+int mmrm_init(struct mmrm_driver_data *drv_data)
+{
+	int rc = 0;
+
+	/* get clk resource mgr ops */
+	rc = mmrm_get_clk_mgr_ops(drv_data);
+	if (rc) {
+		d_mpr_e("%s: init clk mgr failed\n", __func__);
+		goto err_get_clk_mgr_ops;
+	}
+
+	/* clock resource mgr */
+	rc = drv_data->clk_mgr_ops->init_clk_mgr(drv_data);
+	if (rc) {
+		d_mpr_e("%s: init clk mgr failed\n", __func__);
+		goto err_init_clk_mgr;
+	}
+	return rc;
+
+err_init_clk_mgr:
+err_get_clk_mgr_ops:
+	return rc;
+}
+
+int mmrm_deinit(struct mmrm_driver_data *drv_data)
+{
+	int rc = 0;
+
+	if (!drv_data || !drv_data->clk_mgr_ops ||
+		!drv_data->clk_mgr_ops->destroy_clk_mgr) {
+		d_mpr_e("%s: invalid driver data or clk mgr ops\n", __func__);
+		return -EINVAL;
+	}
+
+	/* destroy clock resource mgr */
+	rc = drv_data->clk_mgr_ops->destroy_clk_mgr(drv_data->clk_mgr);
+	if (rc) {
+		d_mpr_e("%s: destroy clk mgr failed\n", __func__);
+		drv_data->clk_mgr = NULL;
+	}
+
+	return rc;
+}

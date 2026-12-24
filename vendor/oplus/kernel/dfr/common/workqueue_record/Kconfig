@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2023-2030 Oplus. All rights reserved.
+
+config OPLUS_FEATURE_WORKQUEUE_RECORD
+	tristate "workqueue work execution record"
+	default n
+	depends on KPROBES
+	depends on OPLUS_SYSTEM_KERNEL
+	help
+	  Use kprobe on __queue_work to record when work is queued. All queue APIs
+	  (queue_work, queue_work_on, schedule_work, queue_delayed_work, etc.) call it.
+	  Records workqueue name, work address, function address and function name.
+	  Log: /proc/workqueue_record.
+	  Minidump (optional): __get_free_pages blob "WQ_RECORD".
+	  MTK + MTK_AEE_IPANIC: mrdump_mini_add_extra_file; ko_deps on mrdump.
+	  QCOM + QCOM_MINIDUMP: msm_minidump_add_region; ko_deps on soc qcom minidump.

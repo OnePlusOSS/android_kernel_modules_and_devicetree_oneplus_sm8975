@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "coast-wcn6750-bt.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. SoC";
+	compatible = "qcom,coast-mtp", "qcom,mtp", "qcom,coast",
+                     "qcom,coast-qrd", "qcom,qrd",
+                     "qcom,coast-rcm", "qcom,rcm";
+	qcom,msm-id = <761 0x10000>;
+	qcom,board-id = <0x10108 0x0>, 			/* MTP */
+			<0x2000b 0x0>, 			/* QRD */
+			<0x20015 0x0>, <0x20115 0x0>;   /* RCM */
+};
+

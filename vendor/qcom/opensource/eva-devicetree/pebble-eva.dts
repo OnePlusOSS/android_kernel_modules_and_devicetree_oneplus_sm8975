@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/soc/qcom,ipcc.h>
+#include <dt-bindings/interconnect/qcom,pebble.h>
+#include <dt-bindings/clock/qcom,pebble-videocc.h>
+#include <dt-bindings/clock/qcom,pebble-gcc.h>
+#include <dt-bindings/clock/qcom,art-evacc.h>
+#include <dt-bindings/arm/msm/qti-smmu-proxy-dt-ids.h>
+#include "pebble-eva.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Pebble";
+	compatible = "qcom,pebble";
+	qcom,msm-id = <735 0x10000>, <735 0x10001>, <741 0x10000>, <741 0x10001>;
+	qcom,board-id = <0 0>;
+};

@@ -1,0 +1,60 @@
+&soc {
+	// #ifdef OPLUS_FEATURE_UFF_FINGERPRINT
+	fingerprint_dev {
+		status = "ok";
+		compatible = "oplus,fp_spi";
+		interrupt-parent = <&tlmm>;
+		interrupts = <99 0>;
+		power-mode = <2> ; /*0: power mode not set, 1: ldo power, 2: gpio power, 3: auto power */
+		ldo-supply = <&BOB1>;
+		ldo-config = <3200000 3200000 150000>;
+		uff,gpio_irq = <&tlmm 99 0x1>;
+		uff,gpio_reset = <&tlmm 106 0x0>;
+		uff,gpio_intr3 = <&tlmm 224 0x0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&fp_irq_gpio_default>,<&fp_reset_gpio_default>;
+		notify_tpinfo_flag = <1>;
+		power-num = <1>;
+		optical_irq_disable_flag = <0>;
+		gpio-power = <&pmh0110_d_gpios 11 1>;
+		power_source_1 {
+			power-mode = <2>;
+			power-name = "gpio-power";
+			poweron-level = <1>;
+			delay-time = <0>;
+		};
+	};
+	//#endif /*OPLUS_FEATURE_UFF_FINGERPRINT*/
+};
+
+&tlmm {
+	// #ifdef OPLUS_FEATURE_UFF_FINGERPRINT
+	fingerprint_dev{
+		fp_irq_gpio_default: fp_irq_gpio_default {
+			mux {
+				pins = "gpio99";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio99";
+				drive-strength = <2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+
+		fp_reset_gpio_default: fp_reset_gpio_default {
+			mux {
+				pins = "gpio106";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio106";
+				drive-strength = <2>;
+				bias-disable;
+				output-low;
+			};
+		};
+	};
+	//#endif /*OPLUS_FEATURE_UFF_FINGERPRINT*/
+};

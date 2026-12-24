@@ -1,0 +1,178 @@
+&pmih010x_haptics {
+	qcom,vmax-mv = <1600>;
+	qcom,cl-vmax-mv = <1700>;
+	qcom,lra-period-us = <6667>;
+	qcom,cl_lra-period-us = <6250>;
+	qcom,fifo-vmax-mv = <7900>;
+	qcom,old-steady-vmax-mv = <7900>;
+	qcom,brake-mode = <BRAKE_OPEN_LOOP>;
+	qcom,cal-data-restore;
+	qcom,fifo-empty-threshold = <480>;
+	qcom,vibrator-type = <8116>;//0816C
+	qcom,vbat-low-soc = <7>;
+	qcom,vbat-low-soc-cold = <20>;
+	qcom,vbat-low-temp = <(50)>;/*5C*/
+	qcom,vbat-low-fifo-vmax-mv = <5400>;
+	oplus,livetap_support;
+	oplus,he_optimization_support;
+};
+
+&soc {
+	feedback_fb: feedback_fb {
+		compatible = "oplus,haptic-feedback";
+	};
+};
+
+&led_controller {
+  status = "disabled";
+};
+
+&pmh0101_l14 {
+	regulator-min-microvolt = <3200000>;
+	regulator-max-microvolt = <3300000>;
+	qcom,init-voltage = <3250000>;
+	qcom,init-mode = <RPMH_REGULATOR_MODE_AUTO>;
+};
+
+&pmh0101_gpios {
+	breath_en_gpio_active: breath_en_gpio_active {
+		pins = "gpio11";
+		function = "normal";
+		bias-disable;
+		power-source = <0>;
+		output-high;
+		qcom,drive-strength = <3>;
+	};
+	breath_en_gpio_sleep: breath_en_gpio_sleep {
+		pins = "gpio11";
+		function = "normal";
+		bias-disable;
+		power-source = <0>;
+		output-low;
+		qcom,drive-strength = <3>;
+	};
+};
+
+&tlmm {
+	rgb_int_default: rgb_int_default {
+		mux {
+			pins = "gpio225";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio225";
+			drive-strength = <2>;
+			bias-disable;   /* NO PULL */
+			input-enable;
+		};
+	};
+	led_gpio_detect_pullup: led_gpio_detect_pullup {
+		mux {
+			pins = "gpio162";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio162";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+	led_gpio_detect_pulldown: led_gpio_detect_pulldown {
+		mux {
+			pins = "gpio162";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio162";
+			drive-strength = <2>;
+			bias-pull-down;
+			input-enable;
+		};
+	};
+};
+
+&i2c3 {
+	status = "ok";
+	qcom,clk-freq-out = <400000>;
+
+	aw210xx_led@20 {
+		compatible = "awinic,aw210xx_led";
+		reg = <0x20>;
+		//pinctrl-names = "default";
+		//pinctrl-0 = <&reg_en_default>;
+		enable-gpio = <&pmh0101_gpios 11 1>;
+		pinctrl-names = "default", "breath_en_gpio_active", "breath_en_gpio_sleep",
+				"led_gpio_detect_pullup", "led_gpio_detect_pulldown";
+		pinctrl-0 = <&rgb_int_default>;
+		pinctrl-1 = <&breath_en_gpio_active>;
+		pinctrl-2 = <&breath_en_gpio_sleep>;
+		pinctrl-3 = <&led_gpio_detect_pullup>;
+		pinctrl-4 = <&led_gpio_detect_pulldown>;
+		/* Power Config */
+		//vbled-enable-gpio = <&tlmm 176 0x1>;
+		//vbled-enable-gpio = <&pm8550ve_i_gpios 7 0>;
+		vbled-supply = <&pmh0101_l14>;
+		vbled_volt = <3250000>;
+		detect-gpio = <&tlmm 162 0>;
+		led-gpio-detect-supported;
+		oplus,trace-fault-support;
+		aw210xx_led_id = <0>;
+		led_groups_num = <1>;
+		led_allocation_order = <0 1 2 3 4 5 6 7>;
+		global_current_max = <0xc0>;
+		global_current_min = <0xc0>;
+		osc_clk = <1>;
+		br_res = <1>;
+		status = "okay";
+
+		aw210xx,red {
+			aw210xx,name = "red";
+			aw210xx,id = <0>;
+			aw210xx,imax = <1>;
+			aw210xx,led_default_trigger = "none";
+			aw210xx,brightness = <0>;
+			aw210xx,max-brightness = <255>;
+			aw210xx,rise-time-ms = <5>;
+			aw210xx,hold-time-ms = <0>;
+			aw210xx,fall-time-ms = <0>;
+			aw210xx,off-time-ms = <0>;
+			aw210xx,color_ratio = <1 1>;
+		};
+		aw210xx,green {
+			aw210xx,name = "green";
+			aw210xx,id = <1>;
+			aw210xx,imax = <1>;
+			aw210xx,led_default_trigger = "none";
+			aw210xx,brightness = <0>;
+			aw210xx,max-brightness = <255>;
+			aw210xx,rise-time-ms = <5>;
+			aw210xx,hold-time-ms = <0>;
+			aw210xx,fall-time-ms = <0>;
+			aw210xx,off-time-ms = <0>;
+			aw210xx,color_ratio = <1 1>;
+		};
+		aw210xx,blue {
+			aw210xx,name = "blue";
+			aw210xx,id = <2>;
+			aw210xx,imax = <1>;
+			aw210xx,led_default_trigger = "none";
+			aw210xx,brightness = <0>;
+			aw210xx,max-brightness = <255>;
+			aw210xx,rise-time-ms = <5>;
+			aw210xx,hold-time-ms = <0>;
+			aw210xx,fall-time-ms = <0>;
+			aw210xx,off-time-ms = <0>;
+			aw210xx,color_ratio = <1 1>;
+		};
+		/* Group definitions for HAL unified control */
+		oplus,group-0 {
+			id = <0>;
+			group-name = "all";
+			led-range = <0>;
+			led-channel-0 = <0 1 2>;
+			effect-map-index = <0>;
+		};
+	};
+};

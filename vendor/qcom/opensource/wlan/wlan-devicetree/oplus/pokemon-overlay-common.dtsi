@@ -1,0 +1,18 @@
+/*
+ *   <author>     <data>      <desc>
+ *   LiXiong    2026/06/25  , pokemon disabel L3K
+ */
+
+#include <dt-bindings/interconnect/qcom,art.h>
+#include "../art-fig-cnss.dtsi"
+
+&wlan_fig {
+	//lixiong@CONNECTIVITY.HARDWARE.WIFI.SWITCH.11563645, disable L3K to fix crash
+	vdd-wlan-ant-share-supply = <0>;
+	qcom,vdd-wlan-ant-share-config = <0>;
+	drop-l3k;
+	//liixong2@CONNECTIVITY.HARDWARE.WIFI.SWITCH, add L8B to turn on ANT control
+        oplus-vdd-wlan-ant-share-supply = <&L8B>;
+        qcom,oplus-vdd-wlan-ant-share-config = <2700000 2700000 30 0 0>;
+};
+

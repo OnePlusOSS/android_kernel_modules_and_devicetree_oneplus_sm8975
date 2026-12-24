@@ -1,0 +1,30 @@
+#include "vista-sde-display-qxr.dtsi"
+
+&sde_dsi {
+	status = "disabled";
+};
+
+&sde_dsi1 {
+	status = "disabled";
+};
+
+&mdss_mdp0 {
+	/delete-property/ connectors;
+	connectors = <&sde_dp &smmu_sde_unsec &smmu_sde_sec &sde_wb1 &sde_rscc0>;
+};
+
+&mdss_mdp1 {
+	/delete-property/ connectors;
+	status = "disabled";
+};
+
+&sde_dp {
+	qcom,yuv422-supported;
+	qcom,dp-color-format-pref = <2>;
+};
+
+&battery_charger {
+	/delete-property/ qcom,display-panels;
+	/* Explicitly set this to null, so that it wont be populated by other overlay blobs */
+	qcom,display-panels = <>;
+};

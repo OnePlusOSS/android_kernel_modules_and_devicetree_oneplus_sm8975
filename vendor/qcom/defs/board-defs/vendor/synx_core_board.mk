@@ -1,0 +1,1 @@
+../../../opensource/synx-core/synx_core_board.mk

@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/clock/qcom,coast-gcc.h>
+#include <dt-bindings/interconnect/qcom,coast.h>
+#include <dt-bindings/clock/qcom,coast-videocc.h>
+#include "coast-vidc.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. coast";
+	compatible = "qcom,coast";
+	qcom,msm-id = <761 0x10000>,
+			<0x10002F9 0x10000>,
+			<797 0x10000>, <0x100031D 0x10000>;
+	qcom,board-id = <0 0>;
+};

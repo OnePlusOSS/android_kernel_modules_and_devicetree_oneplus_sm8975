@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "art-fig-bt.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. ArtP HDK + QRD SKU1 + PMK735D removed";
+	compatible = "qcom,artp-hdk", "qcom,artp", "qcom,hdk";
+	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
+	qcom,board-id = <0x1001f 0>;
+};
+
+&bluetooth {
+	/delete-property/ qcom,bt-ant-ldo-supply;
+	/delete-property/ qcom,bt-ant-ldo-config;
+};

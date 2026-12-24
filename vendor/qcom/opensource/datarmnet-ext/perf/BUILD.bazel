@@ -1,0 +1,50 @@
+load("@rules_devicetree//devicetree:devicetree_library.bzl", "devicetree_library")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers", "ddk_module")
+load(":define_perf.bzl", "define_perf")
+
+define_perf("sun", "consolidate")
+
+define_perf("sun", "perf")
+
+define_perf("canoe", "consolidate")
+
+define_perf("canoe", "perf")
+
+define_perf("vienna", "consolidate")
+
+define_perf("vienna", "perf")
+
+define_perf("lahaina", "consolidate")
+
+define_perf("lahaina", "perf")
+
+define_perf("art", "consolidate")
+
+define_perf("art", "perf")
+
+define_perf("art16k", "consolidate")
+
+define_perf("art16k", "perf")
+
+ddk_headers(
+    name = "include_headers",
+    hdrs = glob([
+        "include/linux/*.h",
+        "include/uapi/linux/*.h",
+    ]),
+    includes = [
+        "include",
+        "include/linux",
+        "include/uapi",
+    ],
+)
+
+devicetree_library(
+    name = "datarmnet_ext_perf_dt_headers",
+    hdrs = [":include_headers"],
+    includes = [
+        "include",
+        "include/linux",
+        "include/uapi",
+    ],
+)

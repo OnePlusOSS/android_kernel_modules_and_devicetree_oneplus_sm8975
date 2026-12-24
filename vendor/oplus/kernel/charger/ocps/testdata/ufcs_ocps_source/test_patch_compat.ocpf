@@ -1,0 +1,1596 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# 正常兼容 patch — release_version 1.1, strategy_temp_little_cold target_vbus 11000→8500
+# 完整策略树（PBLB builder 需要 6 SOC 段），其余内容与 base 一致
+
+ocpf_version: "1.0"
+release_version: "1.1"
+file_type: patch
+base: "test_base.ocpf"
+
+
+modules:
+  ocpstest:
+    test_strategy:
+      test_strategy:
+        temp_type: USE_SHELL_TEMP
+        soc_range: [0, 20, 35, 55, 75, 85, 95]
+        temp_range: [0, 50, 120, 160, 210, 350, 440, 510]
+        iterm: [2000, 500, 600, 600, 1000, 1500, 500]
+        strategy_soc_range_min:
+          strategy_temp_little_cold:
+            - target_vbus: 8500
+              target_vbat: 4080
+              target_ibus: 2000
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_cool:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 700
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 500
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_little_cool:
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 3000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 2500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 1900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 1200
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4580
+              target_ibus: 600
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_little_cool_high:
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 4500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 4000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3700
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 2500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1800
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 600
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_normal_low:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9100
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 8500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8300
+              flags: 0
+              target_time: 180
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 6500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6400
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5600
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4530
+              target_ibus: 4900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 4700
+              flags: CURVE_CV | CURVE_EXIT
+              target_time: 0
+          strategy_temp_normal_high:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9100
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 8500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8300
+              flags: 0
+              target_time: 180
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 6500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6400
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5600
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4530
+              target_ibus: 4900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 4700
+              flags: CURVE_CV | CURVE_EXIT
+              target_time: 0
+          strategy_temp_warm:
+            - target_vbus: 11000
+              target_vbat: 4120
+              target_ibus: 2100
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4120
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4120
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4120
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4130
+              target_ibus: 500
+              flags: CURVE_EXIT
+              target_time: 0
+        strategy_soc_range_low:
+          strategy_temp_little_cold:
+            - target_vbus: 11000
+              target_vbat: 4080
+              target_ibus: 2000
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_cool:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 700
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 500
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_little_cool:
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 3000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 2500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 1900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 1200
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4580
+              target_ibus: 600
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_little_cool_high:
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 4500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 4000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3700
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 2500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1800
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 600
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_normal_low:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9100
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 8500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8300
+              flags: 0
+              target_time: 180
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 6500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6400
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5600
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4530
+              target_ibus: 4900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 4700
+              flags: CURVE_CV | CURVE_EXIT
+              target_time: 0
+          strategy_temp_normal_high:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9100
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 8500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8300
+              flags: 0
+              target_time: 180
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 6500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6400
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5600
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4530
+              target_ibus: 4900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 4700
+              flags: CURVE_CV | CURVE_EXIT
+              target_time: 0
+          strategy_temp_warm:
+            - target_vbus: 11000
+              target_vbat: 4120
+              target_ibus: 2100
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4120
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4120
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4120
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4130
+              target_ibus: 500
+              flags: CURVE_EXIT
+              target_time: 0
+        strategy_soc_range_mid_low:
+          strategy_temp_little_cold:
+            - target_vbus: 11000
+              target_vbat: 4080
+              target_ibus: 2000
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_cool:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 700
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 500
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_little_cool:
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 3000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 2500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 1900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 1200
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4580
+              target_ibus: 600
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_little_cool_high:
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 4500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 4000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3700
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 2500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1800
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 600
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_normal_low:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9100
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 8500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8300
+              flags: 0
+              target_time: 180
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 6500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6400
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5600
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4530
+              target_ibus: 4900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 4700
+              flags: CURVE_CV | CURVE_EXIT
+              target_time: 0
+          strategy_temp_normal_high:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9100
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 8500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8300
+              flags: 0
+              target_time: 180
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 6500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6400
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5600
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4530
+              target_ibus: 4900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 4700
+              flags: CURVE_CV | CURVE_EXIT
+              target_time: 0
+          strategy_temp_warm:
+            - target_vbus: 11000
+              target_vbat: 4120
+              target_ibus: 2100
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4120
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4120
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4120
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4130
+              target_ibus: 500
+              flags: CURVE_EXIT
+              target_time: 0
+        strategy_soc_range_mid:
+          strategy_temp_little_cold:
+            - target_vbus: 11000
+              target_vbat: 4080
+              target_ibus: 2000
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_cool:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 700
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 500
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_little_cool:
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 3000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 2500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 1900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 1200
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4580
+              target_ibus: 600
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_little_cool_high:
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 4500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 4000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3700
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 2500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1800
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 600
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_normal_low:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9100
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 8500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8300
+              flags: 0
+              target_time: 180
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 6500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6400
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5600
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4530
+              target_ibus: 4900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 4700
+              flags: CURVE_CV | CURVE_EXIT
+              target_time: 0
+          strategy_temp_normal_high:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9100
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 9000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 8500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8300
+              flags: 0
+              target_time: 180
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 8000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 7000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4140
+              target_ibus: 6500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6400
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5600
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4530
+              target_ibus: 4900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 4700
+              flags: CURVE_CV | CURVE_EXIT
+              target_time: 0
+          strategy_temp_warm:
+            - target_vbus: 11000
+              target_vbat: 4130
+              target_ibus: 2000
+              flags: CURVE_EXIT
+              target_time: 0
+        strategy_soc_range_mid_high:
+          strategy_temp_little_cold:
+            - target_vbus: 11000
+              target_vbat: 4080
+              target_ibus: 2000
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_cool:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 700
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 500
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_little_cool:
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 3000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 2500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 1900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 1200
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4580
+              target_ibus: 600
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_little_cool_high:
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 4500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 4000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3700
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 2500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1800
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 600
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_normal_low:
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5600
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4530
+              target_ibus: 4900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 4700
+              flags: CURVE_CV | CURVE_EXIT
+              target_time: 0
+          strategy_temp_normal_high:
+            - target_vbus: 11000
+              target_vbat: 4230
+              target_ibus: 6000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5600
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4530
+              target_ibus: 4900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 4700
+              flags: CURVE_CV | CURVE_EXIT
+              target_time: 0
+          strategy_temp_warm:
+            - target_vbus: 11000
+              target_vbat: 4130
+              target_ibus: 2000
+              flags: CURVE_EXIT
+              target_time: 0
+        strategy_soc_range_high:
+          strategy_temp_little_cold:
+            - target_vbus: 11000
+              target_vbat: 4080
+              target_ibus: 2000
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_cool:
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4100
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 700
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 500
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_little_cool:
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 3000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 2500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 1900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 1200
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4580
+              target_ibus: 600
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_little_cool_high:
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 4500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4050
+              target_ibus: 4000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3700
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 3000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 2500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4180
+              target_ibus: 2000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1800
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1500
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4560
+              target_ibus: 1000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 600
+              flags: CURVE_EXIT
+              target_time: 0
+          strategy_temp_normal_low:
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4530
+              target_ibus: 4900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 4700
+              flags: CURVE_CV | CURVE_EXIT
+              target_time: 0
+          strategy_temp_normal_high:
+            - target_vbus: 11000
+              target_vbat: 4380
+              target_ibus: 5000
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4530
+              target_ibus: 4900
+              flags: 0
+              target_time: 0
+            - target_vbus: 11000
+              target_vbat: 4570
+              target_ibus: 4700
+              flags: CURVE_CV | CURVE_EXIT
+              target_time: 0
+          strategy_temp_warm:
+            - target_vbus: 11000
+              target_vbat: 4130
+              target_ibus: 2000
+              flags: CURVE_EXIT
+              target_time: 0

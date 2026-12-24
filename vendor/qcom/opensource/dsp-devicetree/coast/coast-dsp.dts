@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "coast-dsp.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Coast v1 SoC";
+	compatible = "qcom,coast";
+	qcom,msm-id = <761 0x10000>, <797 0x10000>;
+};

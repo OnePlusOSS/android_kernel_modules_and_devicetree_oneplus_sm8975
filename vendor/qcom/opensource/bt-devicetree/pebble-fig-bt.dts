@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "pebble-fig-bt.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Pebble SoCs";
+	compatible = "qcom,pebble", "qcom,pebble", "qcom,pebble-cdp",
+	 "qcom,pebble-mtp", "qcom,pebblep-mtp", "qcom,mtp",
+	 "qcom,pebble-atp", "qcom,pebblep-atp", "qcom,atp",
+	 "qcom,pebble-qrd", "qcom,pebblep-qrd", "qcom,qrd",
+	 "qcom,pebble-rcm", "qcom,pebblep-rcm", "qcom,rcm";
+	qcom,msm-id = <735 0x10000>,<735 0x10001>, <735 0x20000>, <741 0x10000>, <741 0x10001>, <741 0x20000>;
+	qcom,board-id = <0x10001 0x0>, <0x10015 0x0>, <0x10021 0x0>, <0x10108 0x0>, 
+					<0x1000b 0x0>, <0x1020b 0x0>, <0x20001 0x0>, <0x20008 0x0>, 
+					<0x20015 0x0>, <0x20021 0x0>, <0x2000b 0x0>, <0x20108 0x0>, 
+					<0x30001 0x0>, <0x30008 0x0>, <0x30108 0x0>, <0x40001 0x0>, 
+					<0x50008 0x0>;
+};

@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include "art-camera-sensor.dtsi"
+
+&actuator_UW {
+	rgltr-load-current = <103000>;
+};
+
+&eeprom_UW {
+	rgltr-load-current = <3500 522730 107140 103000>;
+};
+
+&sensor_UW {
+	rgltr-load-current = <3500 522730 107140 103000>;
+};
+
+&eeprom_tele {
+	rgltr-load-current = <6000 274050 86550 130000 2570>;
+};
+
+&sensor_tele {
+	rgltr-load-current = <6000 274050 86550 130000 2570>;
+};
+
+&eeprom_asc_front {
+	rgltr-load-current = <3000 283000 50000>;
+};
+
+&sensor_asc_front {
+	rgltr-load-current = <3000 283000 50000>;
+};

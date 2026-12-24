@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include "art-camera.dtsi"
+
+&cam_csiphy5 {
+	status = "disabled";
+};
+
+&cam_cci2 {
+	status = "disabled";
+};
+
+&cam_cpas {
+	client-names =
+	"csiphy0", "csiphy1", "csiphy2", "csiphy3", "csiphy4",
+	"cci0", "cci1", "csid0", "csid1", "csid2", "csid3", "csid4",
+	"ife0", "ife1", "ife2", "ife3", "ife4",
+	"ipe0", "rt-cdm0", "rt-cdm1", "rt-cdm2", "rt-cdm3", "rt-cdm4",
+	"cam-cdm-intf0", "icp0", "icp1", "ofe0", "cre0",
+	"jpeg-dma0", "jpeg-enc0", "tpg13", "tpg14", "tpg15", "cpp0";
+};

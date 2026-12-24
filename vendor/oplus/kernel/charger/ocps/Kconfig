@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# ocps/Kconfig — Kernel Kconfig fragment for the OCPS base kernel module (D-04).
+# CONFIG_OPLUS_OCPB must match the symbol used in ocps/Kbuild and
+# bazel/ocps/Kconfig.ddk (D-05).
+#
+# KEEP IN SYNC: ocps/Kconfig.ddk must mirror this file's structure and options.
+# Any additions/removals here must be reflected in Kconfig.ddk (and vice versa).
+
+config OPLUS_OCPB
+	tristate "OCPS base kernel module (oplus_ocpb)"
+	select CRYPTO_RSA
+	select CRYPTO_SHA256
+	default n
+	help
+	  Implements the OCPS base-kernel parameter-block loader and reader
+	  as an independent kernel module (oplus_ocpb.ko).
+
+	  Uses Linux request_firmware() to load the base *.ocpb binary from
+	  the firmware search path (product images deploy to
+	  /odm/firmware/ocps/kernel/ — D-02).  Parses the OCPB Header, Module
+	  Table, Param Table, Feature Table, and String Pool; applies PIFO /
+	  D-16 compatibility gate; and commits a validated parameter set to
+	  active_set.
+
+	  Does NOT use the oplus_chg charger-framework module register macro (D-01).
+	  Does NOT depend on any v2/ charger-framework symbols.
+
+	  If unsure, say N.
+
+config OPLUS_OCPB_RSA_VERIFY_BYPASS
+	bool "Skip RSA PKCS#1 v1.5 + SHA-256 signature verification (DEBUG/ENG only)"
+	depends on OPLUS_OCPB
+	depends on DEBUG_KERNEL || EXPERT
+	default n
+	help
+	  When enabled, oplus_ocpb.ko will not verify the RSA signature
+	  even when sig_algorithm == 0x02 (OCPB_SIG_ALGO_RSA_PKCS1_SHA256).
+
+	  FOR ENGINEERING USE ONLY. This option MUST be disabled (set to n)
+	  in all product and user defconfig files. Enabling it in a
+	  production build is a security defect (SIG-02, HAL-SIG).
+
+	  If unsure, say N.
+
+config OPLUS_OCPB_TEST_API
+	bool "Export OCPS test-only API (ocpb_test_force_load/reset_state)"
+	depends on OPLUS_OCPB
+	depends on DEBUG_KERNEL || EXPERT
+	default n
+	help
+	  Exports two test-only functions from oplus_ocpb.ko:
+	    ocpb_test_force_load() — load a named firmware and commit as active
+	    ocpb_test_reset_state() — clear active/staging for test isolation
+
+	  These functions are for the OCPS KUnit test module only. They allow
+	  the test KO to precisely control OCPS module state rather than
+	  relying on the workqueue natural readiness path.
+
+	  FOR ENGINEERING USE ONLY. EXPORT_SYMBOL_GPL restricts to GPL
+	  modules (T-04-01). Production builds must never enable this option.
+
+	  If unsure, say N.
+

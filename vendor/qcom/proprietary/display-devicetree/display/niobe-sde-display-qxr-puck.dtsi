@@ -1,0 +1,19 @@
+#include "niobe-sde-display-qxr.dtsi"
+
+&display_panel_avee {
+	/delete-property/ gpio;
+	/delete-property/ pinctrl-names;
+	/delete-property/ pinctrl-0;
+};
+
+&sde_dp {
+	qcom,dp-aux-switch = <&redriver0>;
+	qcom,yuv422-supported;
+	qcom,dp-color-format-pref = <2>;
+};
+
+&soc {
+	goodix_fp {
+		panel = <&dsi_boe_dual_dsc_3552x3840_90hz_video>;
+	};
+};

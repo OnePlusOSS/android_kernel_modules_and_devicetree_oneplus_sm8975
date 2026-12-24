@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "art-fig-pro-bt.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Art SoCs";
+	compatible = "qcom,art", "qcom,artp", "qcom,arth", "qcom,arth-cdp", "qcom,arth-rcm";
+	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>,
+		<755 0x10000>, <755 0x20000> ;
+	qcom,board-id = <0x20008 0>, <0x10020008 0>;
+};

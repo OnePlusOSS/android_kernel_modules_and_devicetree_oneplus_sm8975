@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include "art-fig-bt.dtsi"
+
+&bluetooth {
+	/delete-property/ qcom,bt-spi; /* This uses UART instead of SPI */ 
+};
+
+&spi18 {
+	status = "disabled";
+};
+
+&uart18 {
+	status = "ok";
+};

@@ -1,0 +1,41 @@
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/hfi-core.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: HFI Core
+
+description: |
+  HFI Core implements Linux APIs to initialize, deinitialize, register-for-signal, and
+  overall manage the hfi communication with DCP.
+
+properties:
+  compatible:
+    const: qcom,msm-hfi-core
+
+  fw-memory-region:
+    $ref: /schemas/types.yaml#/definitions/phandle-array
+    description: >
+      Phandle to a /reserved-memory child node assigned to the device.
+
+  qcom,enable-dcp-fast-reset:
+    description: |
+      Enable DCP fast reset on low power collapse. When present, this property
+      enables the fast reset mechanism for the DCP during low power collapse
+      scenarios.
+
+  qcom,enable-ssr:
+    type: boolean
+    description: |
+      Enable DCP SSR (SubSystem Restart) handling in HFI Core. When present,
+      this property enables SSR handling. When absent, SSR is disabled by default.
+
+examples:
+  - |
+    msm_hfi_core: qcom,hfi-core {
+       compatible = "qcom,msm-hfi-core";
+       status = "ok";
+       fw-memory-region = <&dcp_mem>;
+       qcom,enable-dcp-fast-reset;
+    };
+...

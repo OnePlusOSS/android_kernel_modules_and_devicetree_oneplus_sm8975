@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include <dt-bindings/interconnect/qcom,pebble.h>
+#include <dt-bindings/clock/qcom,rpmh.h>
+
+&pmh0104_c_gpios {
+	bt_uwb_en: bt_uwb_en {
+		pins = "gpio6";
+		function = "normal";
+		input-disable;
+		output-enable;
+		bias-disable;
+		power-source = <1>;
+	};
+	bt_fmd_clk_en: bt_fmd_clk_en {
+		pins = "gpio8";
+		function = "normal";
+		input-enable;
+		output-disable;
+		bias-disable;
+		power-source = <1>;
+	};
+};
+
+&tlmm {
+	cnss_bt_sw_ctrl: cnss_wlan_sw_ctrl {
+		mux {
+			pins = "gpio18";
+			function = "wcn_sw_ctrl";
+		};
+	};
+};
+
+&soc {
+	bluetooth: bt_peach {
+			compatible = "qcom,peach-bt";
+			nvmem-cells = <&fmd_set>, <&fmd_chg_pon>, <&fmd_cnt2_stop>;
+			nvmem-cell-names = "fmd_set", "fmd_chg_pon", "fmd_cnt2_stop";
+			clocks = <&rpmhcc RPMH_RF_CLK1>;
+			clock-names = "bt_rf_clk1";
+			qcom,peach-bt;
+			pinctrl-names = "bt_uwb_en", "sw_ctrl", "bt_fmd_clk_en";
+			pinctrl-0 = <&bt_uwb_en>;
+			pinctrl-1 = <&cnss_bt_sw_ctrl>;
+			pinctrl-2 = <&bt_fmd_clk_en>;
+			/* List of GPIOs to be setup for interrupt wakeup capable*/
+			mpm_wake_set_gpios = <18 19>;
+			qcom,wl-reset-gpio = <&pmh0104_c_gpios 7 0>; /* WL_EN */
+			qcom,bt-sw-ctrl-gpio = <&tlmm 18 0>; /* SW_CTRL */
+			qcom,bt-fmd-clk-gpio = <&pmh0104_c_gpios 8 0>; /* FMD_CLK_CTRL */
+			qcom,bt-reset-gpio = <&pmh0104_c_gpios 6 0>; /* BT_EN */
+			qcom,qmp = <&aoss_qmp>;
+
+			qcom,bt-vdd18-aon-supply  = <&L2D>;   /* VDD1P8_AON */
+			qcom,bt-vdd12-io-supply   = <&L4G>;   /* VDD1P2_IO */
+			qcom,bt-ant-ldo-supply    = <&L6K>;   /* AV91C_VDD Extractor */
+			qcom,bt-vdd-dig-supply    = <&S1J>;   /* BT CX_MX LDO */
+			qcom,bt-vdd-aon-supply    = <&S1J>;   /* RFA_CMN/AON */
+			qcom,bt-vdd-rfa0p75-supply = <&S1J>;  /* RFA_OP75 */
+			qcom,bt-vdd-rfa1p8-supply  = <&S4C>;  /* RFA_1P8 */
+			qcom,bt-vdd-rfa1p25-supply = <&S7G>; /* RFA_1P2 */
+
+			qcom,bt-vdd18-aon-config  = <1800000 1800000 30000 1 1>;
+			qcom,bt-vdd12-io-config   = <1200000 1200000 30000 1 1>;
+			qcom,bt-ant-ldo-config    = <1800000 2000000 0 1 0>;
+			qcom,bt-vdd-aon-config    = <892000 1352000 0 1 1>;
+			qcom,bt-vdd-dig-config    = <892000 1352000 0 1 1>;
+			qcom,bt-vdd-rfa0p75-config = <892000 1352000 0 1 1>;
+			qcom,bt-vdd-rfa1p8-config = <1876000 2040000 0 1 1>;
+			qcom,bt-vdd-rfa1p25-config  = <1328000 1372000 0 1 1>;
+
+			/* WLAN CX regulator for FMD feature */
+			qcom,bt-vdd-wlan-aon-supply = <&S3C>;
+			qcom,bt-vdd-wlan-aon-config = <865000 2100000 0 0 1>;
+
+			qcom,pdc_init_table =
+				"{class: wlan_pdc, ss: rf, res: S7G0.v, upval: 1328}",
+				"{class: wlan_pdc, ss: rf, res: S7G0.v, dwnval: 1328}",
+				"{class: wlan_pdc, ss: rf, res: S4C0.v, upval: 1876}",
+				"{class: wlan_pdc, ss: rf, res: S4C0.v, dwnval: 1876}",
+				"{class: wlan_pdc, ss: rf, res: S1J1.m, enable: 1}",
+				"{class: wlan_pdc, ss: rf, res: S1J1.v, enable: 1}",
+				"{class: wlan_pdc, ss: rf, res: S1J1.v, upval: 876}",
+				"{class: wlan_pdc, ss: rf, res: S1J1.v, dwnval: 876}";
+
+	};
+};
+
+&uart18 {
+	status = "ok";
+};
+
+//spi instance
+&spi17 {
+	status = "ok";
+	spi_cnss {
+		compatible = "qcom,spi-cnss";
+		reg = <0>;
+		spi-max-freq = <32000000>;
+		interrupt-parent = <&tlmm>;
+		qcom,irq-gpio = <&tlmm 84 0>;
+	};
+};
+
+&swr4 {
+	btswr_slave: btswr-slave {
+		compatible = "qcom,btfmswr_slave";
+		reg = <0x02 0x08170220>;
+		qcom,use-diff-intf-idx-for-rx-tx = <0x1>;
+	};
+};

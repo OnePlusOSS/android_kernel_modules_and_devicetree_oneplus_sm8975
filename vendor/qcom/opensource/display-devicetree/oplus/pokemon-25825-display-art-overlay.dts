@@ -1,0 +1,11 @@
+/dts-v1/;
+/plugin/;
+#include "../display/art-sde-display-mtp-fig-st54l-overlay.dts"
+#include "art-display-overlay-common.dtsi"
+#include "pokemon-25825-display-art-overlay.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Art MTP,pokemon";
+
+	oplus,project-id = <25825>;
+};

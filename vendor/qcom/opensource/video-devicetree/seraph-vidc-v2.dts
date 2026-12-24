@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/clock/qcom,gcc-seraph.h>
+#include <dt-bindings/interconnect/qcom,seraph.h>
+#include <dt-bindings/clock/qcom,videocc-seraph.h>
+#include "seraph-vidc.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Seraph";
+	compatible = "qcom,seraph", "qcom,seraphp",
+		     "qcom,idp", "qcom,seraph-idp", "qcom,seraphp-idp",
+		     "qcom,seraph-v1.1-idp", "qcom,seraph-v1.1-atp";
+	qcom,msm-id = <672 0x10000>, <673 0x10000>, <672 0x10001>, <673 0x10001>;
+	qcom,board-id = <0 0>, <15 0>, <0x10021 0>, <0x10022 0>, <0x10022 2>,
+			<0x1002C 0>, <0x1002C 1>, <0x1002C 2>, <0x10022 1>, <0x10022 3>;
+};
+
+&msm_vidc {
+	compatible = "qcom,seraph-vidc-v2";
+	/* Power Supply */
+	power-domains = <&videocc VIDEO_CC_MVS0C_GDSC>,
+			 <&videocc VIDEO_CC_MVS0_GDSC>,
+			 <&videocc VIDEO_CC_MVS0_VPP0_GDSC>,
+			 <&videocc VIDEO_CC_MVS0_VPP1_GDSC>;
+	power-domain-names = "iris-ctl", "vcodec", "vpp0", "vpp1";
+};

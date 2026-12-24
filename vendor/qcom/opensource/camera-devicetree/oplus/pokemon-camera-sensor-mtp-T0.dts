@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/qcom,art-gcc.h>
+#include <dt-bindings/clock/qcom,art-camcc.h>
+#include <dt-bindings/clock/qcom,art-cambistmclkcc.h>
+#include <dt-bindings/interconnect/qcom,art.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+#include <dt-bindings/clock/qcom,rpmh.h>
+#include <dt-bindings/oplus/hw-id.h>
+
+#include "pokemon-camera-sensor-mtp-T0.dtsi"
+/ {
+	model = "Qualcomm Technologies, Inc. art SoC";
+	compatible = "qcom,art", "qcom,art-rcm", "qcom,artp",
+		"qcom,artp-rcm", "qcom,art-cdp", "qcom,artp-cdp",
+		"qcom,art-mtp", "qcom,art-atp",	"qcom,artp-atp",
+		"qcom,mtp", "qcom,artp-mtp", "qcom,omtp",
+		"qcom,artp-omtp", "qcom,art-omtp", "qcom,rcm";
+		oplus,project-id = <25825>;
+		oplus,hw-id = <OPLUS_T0 OPLUS_T1 OPLUS_EVT1 OPLUS_EVT2 OPLUS_DVT1 OPLUS_DVT2 OPLUS_PVT1>;
+};

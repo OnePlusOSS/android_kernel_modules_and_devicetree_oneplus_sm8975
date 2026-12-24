@@ -1,0 +1,13 @@
+TARGET_MMRM_TEST_ENABLE := false
+ifeq ($(TARGET_KERNEL_DLKM_DISABLE),true)
+	ifeq ($(TARGET_KERNEL_DLKM_MMRM_OVERRIDE),true)
+		TARGET_MMRM_TEST_ENABLE := true
+	endif
+else
+TARGET_MMRM_TEST_ENABLE := true
+endif
+
+TARGET_MMRM_TEST_ENABLE := false
+ifeq ($(TARGET_MMRM_TEST_ENABLE),true)
+PRODUCT_PACKAGES += mmrm_test_module.ko
+endif

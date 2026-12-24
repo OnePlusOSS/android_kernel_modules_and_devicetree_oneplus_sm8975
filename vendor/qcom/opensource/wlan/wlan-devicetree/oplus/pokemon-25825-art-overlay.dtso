@@ -1,0 +1,13 @@
+/*
+ *   <author>     <data>      <desc>
+ *   Lixiong    2026/06/25  , pokemon disable L3K
+ */
+
+/dts-v1/;
+/plugin/;
+#include "pokemon-overlay-common.dtsi"
+
+/ {
+	model = "OPLUS WLAN DTB";
+	oplus,project-id = <25825>;
+};

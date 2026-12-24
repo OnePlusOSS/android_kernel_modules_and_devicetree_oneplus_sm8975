@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+&i2c21 {
+        status = "ok";
+        clock-frequency = <1000000>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        st21nfc: st21nfc@08 {
+                compatible = "st,st21nfc";
+                reg = <0x08>;
+                irq-gpios = <&tlmm 61 0x00>;
+                reset-gpios = <&tlmm 34 0x00>;
+                clkreq-gpios = <&tlmm 35 0x00>;
+                interrupt-parent = <&tlmm>;
+                nvmem-cells = <&bob1_off_mode_enable>;
+                nvmem-cell-names = "nfc_bob1_cell";
+                interrupts = <61 0>;
+                interrupt-names = "nfc_irq";
+        };
+};

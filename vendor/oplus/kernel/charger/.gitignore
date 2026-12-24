@@ -1,0 +1,17 @@
+v2/charger_ic/oplus_pmic_glink_id.h
+test-kit/gpiolib.h
+test-kit/pinctrl-msm.h
+
+tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class              # Jython/Android .class bytecode
+.pytest_cache/
+.mypy_cache/
+
+# Editor / OS
+*.swp
+*~
+.DS_Store

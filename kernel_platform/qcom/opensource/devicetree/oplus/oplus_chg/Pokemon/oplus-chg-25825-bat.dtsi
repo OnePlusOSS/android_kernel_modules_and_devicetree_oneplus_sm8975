@@ -1,0 +1,674 @@
+&soc {
+	oplus_mms_gauge: oplus,mms_gauge {
+		compatible = "oplus,mms_gauge";
+		oplus,gauge_ic = <&oplus_virtual_gauge>;
+		oplus,topic-update-interval = <5000>;
+		oplus,support_subboard_ntc;
+
+		oplus,fcl_support;
+		oplus,fcl_index = <0>;
+		oplus,vb_offset = <0>;
+
+		deep_spec,support;
+		deep_spec,uv_thr = <2500>;
+		deep_spec,count_thr = <50>;
+		deep_spec,vbat_soc = <80>;
+		deep_spec,count_step = <0 10 0
+					350 12 1
+					450 15 2
+					530 20 3>;
+
+		deep_spec,term_coeff = <2500 350 0
+					2700 350 0
+					2750 400 0
+					2800 400 0
+					2850 450 1
+					2900 450 2
+					2950 500 3
+					3000 550 5
+					3050 650 7
+					3100 700 9>;
+		deep_spec,ddrc_strategy_name = "ddrc_curve_v2";
+		oplus,ddrc_temp_switch = <4>;
+		deep_spec,volt_step = <20>;
+		deep_spec,ddbc_curve {
+			oplus,temp_type = <OPLUS_STRATEGY_USE_BATT_TEMP>;
+			oplus,temp_range = <(-100) 0 200>;
+			deep_spec,ddbc_temp_cold =	<500   3150 5
+							 10000 3100 2>;
+			deep_spec,ddbc_temp_cool =	<500   3150 5
+							 10000 3100 2>;
+			deep_spec,ddbc_temp_normal =	<500   3150 5
+							 10000 3100 2>;
+			deep_spec,ddbc_temp_warm =	<500   3150 5
+							 10000 3100 2>;
+		};
+
+		ddrc_strategy {
+			oplus,temp_type = <OPLUS_STRATEGY_USE_BATT_TEMP>;
+			oplus,ratio_range = <20 30 50 70 90>;
+			oplus,temp_range = <(-100) 0 100 200 350>;
+			strategy_ratio_range_min { /* 0 ~ 0.2 */
+				strategy_temp_0 =	<0    2500 2750 0
+							 500  2701 2850 1
+							 1000 2820 2950 2
+							 1500 2830 3000 3
+							 2000 2910 3050 4
+							 2500 2910 3050 5>;
+				strategy_temp_1 =	<0    2500 2750 0
+							 500  2701 2850 1
+							 1000 2820 2950 2
+							 1500 2830 3000 3
+							 2000 2910 3050 4
+							 2500 2910 3050 5>;
+				strategy_temp_2 =	<0    2502 2850 0
+							 500  2702 2900 1
+							 1000 2800 2950 2
+							 1500 2830 3000 3
+							 2000 2910 3050 4
+							 2500 2910 3050 5>;
+				strategy_temp_3 =	<0    2501 2800 0
+							 500  2701 2850 1
+							 1000 2810 2900 2
+							 1500 2820 2950 3
+							 2000 2900 3000 4
+							 2500 2900 3000 5>;
+				strategy_temp_4 =	<0    2500 2700 0
+							 500  2700 2700 1
+							 1000 2800 2800 2
+							 1500 2810 2900 3
+							 2000 2900 3000 4>;
+				strategy_temp_5 =	<0    2500 2700 0
+							 500  2700 2700 1
+							 1000 2800 2800 2
+							 1500 2810 2900 3
+							 2000 2900 3000 4>;
+			};
+			strategy_ratio_range_low { /* 0.2 ~ 0.3 */
+				strategy_temp_0 =	<0    2500 2750 0
+							 200  2701 2850 1
+							 450  2820 2950 2
+							 700  2830 3000 3
+							 950  2910 3050 4
+							 1200 2910 3050 5>;
+				strategy_temp_1 =	<0    2500 2750 0
+							 300  2701 2850 1
+							 700  2820 2950 2
+							 1100 2830 3000 3
+							 1500 2910 3050 4
+							 1900 2910 3050 5>;
+				strategy_temp_2 =	<0    2502 2850 0
+							 300  2702 2900 1
+							 700  2800 2950 2
+							 1100 2830 3000 3
+							 1500 2910 3050 4
+							 1900 2910 3050 5>;
+				strategy_temp_3 =	<0    2501 2800 0
+							 300  2701 2850 1
+							 700  2810 2900 2
+							 1100 2820 2950 3
+							 1500 2900 3000 4
+							 1900 2900 3000 5>;
+				strategy_temp_4 =	<0    2500 2700 0
+							 300  2700 2700 1
+							 700  2800 2800 2
+							 1100 2810 2900 3
+							 1500 2900 3000 4>;
+				strategy_temp_5 =	<0    2500 2700 0
+							 300  2700 2700 1
+							 700  2800 2800 2
+							 1100 2810 2900 3
+							 1500 2900 3000 4>;
+			};
+			strategy_ratio_range_mid_low { /* 0.3 ~ 0.5 */
+				strategy_temp_0 =	<0    2500 2700 0
+							 100  2700 2700 1
+							 250  2800 2800 2
+							 400  2900 2900 3
+							 550  3000 3000 4
+							 850  3050 3050 5>;
+				strategy_temp_1 =	<0    2500 2700 0
+							 100  2700 2700 1
+							 250  2800 2800 2
+							 400  2900 2900 3
+							 550  3000 3000 4
+							 850  3050 3050 5>;
+				strategy_temp_2 =	<0    2500 2700 0
+							 100  2700 2700 1
+							 250  2800 2800 2
+							 400  2900 2900 3
+							 550  3000 3000 4
+							 850  3050 3050 5>;
+				strategy_temp_3 =	<0    2500 2700 0
+							 100  2700 2700 1
+							 250  2800 2800 2
+							 400  2900 2900 3
+							 550  3000 3000 4
+							 850  3050 3050 5>;
+				strategy_temp_4 =	<0    2500 2700 0
+							 100  2700 2700 1
+							 250  2800 2800 2
+							 400  2900 2900 3
+							 550  3000 3000 4
+							 850  3050 3050 5>;
+				strategy_temp_5 =	<0    2500 2700 0
+							 100  2700 2700 1
+							 250  2800 2800 2
+							 400  2900 2900 3
+							 550  3000 3000 4
+							 850  3050 3050 5>;
+			};
+			strategy_ratio_range_mid { /* 0.5 ~ 0.7 */
+				strategy_temp_0 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 200  2900 2900 3
+							 300  3000 3000 4
+							 400  3050 3050 5
+							 600  3100 3100 6>;
+				strategy_temp_1 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 200  2900 2900 3
+							 300  3000 3000 4
+							 400  3050 3050 5
+							 600  3100 3100 6>;
+				strategy_temp_2 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 200  2900 2900 3
+							 300  3000 3000 4
+							 400  3050 3050 5
+							 600  3100 3100 6>;
+				strategy_temp_3 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 200  2900 2900 3
+							 300  3000 3000 4
+							 400  3050 3050 5
+							 600  3100 3100 6>;
+				strategy_temp_4 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 200  2900 2900 3
+							 300  3000 3000 4
+							 400  3050 3050 5
+							 600  3100 3100 6>;
+				strategy_temp_5 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 200  2900 2900 3
+							 300  3000 3000 4
+							 400  3050 3050 5
+							 600  3100 3100 6>;
+			};
+			strategy_ratio_range_mid_high { /* 0.7 ~ 0.9 */
+				strategy_temp_0 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 150  2900 2900 3
+							 250  3000 3000 4
+							 350  3050 3050 5
+							 450  3100 3100 6>;
+				strategy_temp_1 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 150  2900 2900 3
+							 250  3000 3000 4
+							 350  3050 3050 5
+							 450  3100 3100 6>;
+				strategy_temp_2 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 150  2900 2900 3
+							 250  3000 3000 4
+							 350  3050 3050 5
+							 450  3100 3100 6>;
+				strategy_temp_3 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 150  2900 2900 3
+							 250  3000 3000 4
+							 350  3050 3050 5
+							 450  3100 3100 6>;
+				strategy_temp_4 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 150  2900 2900 3
+							 250  3000 3000 4
+							 350  3050 3050 5
+							 450  3100 3100 6>;
+				strategy_temp_5 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 150  2900 2900 3
+							 250  3000 3000 4
+							 350  3050 3050 5
+							 450  3100 3100 6>;
+			};
+			strategy_ratio_range_high { /* >= 0.9 */
+				strategy_temp_0 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 150  2900 2900 3
+							 250  3000 3000 4
+							 350  3050 3050 5
+							 450  3100 3100 6>;
+				strategy_temp_1 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 150  2900 2900 3
+							 250  3000 3000 4
+							 350  3050 3050 5
+							 450  3100 3100 6>;
+				strategy_temp_2 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 150  2900 2900 3
+							 250  3000 3000 4
+							 350  3050 3050 5
+							 450  3100 3100 6>;
+				strategy_temp_3 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 150  2900 2900 3
+							 250  3000 3000 4
+							 350  3050 3050 5
+							 450  3100 3100 6>;
+				strategy_temp_4 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 150  2900 2900 3
+							 250  3000 3000 4
+							 350  3050 3050 5
+							 450  3100 3100 6>;
+				strategy_temp_5 =	<0    2500 2700 0
+							 50   2700 2700 1
+							 100  2800 2800 2
+							 150  2900 2900 3
+							 250  3000 3000 4
+							 350  3050 3050 5
+							 450  3100 3100 6>;
+			};
+		};
+
+		oplus_virtual_gauge: oplus,virtual_gauge {
+			compatible = "oplus,virtual_gauge";
+			oplus,gauge_ic = <&oplus_ext_gauge &oplus_adsp_gauge>;
+			oplus,gauge_ic_index = <0 1>;
+			oplus,gauge_ic_func_group = <&mpc7022_groups &oplus_adsp_gauge_groups>;
+			oplus,batt_capacity_mah = <9000>;
+			oplus,ic_type = <OPLUS_CHG_IC_VIRTUAL_GAUGE>;
+			oplus,ic_index = <0>;
+		};
+	};
+	oplus_chg_core {
+		oplus,battery_type_by_smem;
+
+		oplus-gauge {
+			mpc7022_groups: oplus,mpc7022_groups {
+				functions = <
+					OPLUS_IC_FUNC_INIT
+					OPLUS_IC_FUNC_EXIT
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_VOL
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_MAX
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_MIN
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_CURR
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_TEMP
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_SOC
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_FCC
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_CC
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_RM
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_SOH
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_AUTH
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_HMAC
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_NUM
+					OPLUS_IC_FUNC_GAUGE_GET_DEVICE_TYPE
+					OPLUS_IC_FUNC_GAUGE_IS_SUSPEND
+					OPLUS_IC_FUNC_GAUGE_GET_DEVICE_TYPE_FOR_BCC
+					OPLUS_IC_FUNC_GAUGE_GET_DOD0
+					OPLUS_IC_FUNC_GAUGE_GET_DOD0_PASSED_Q
+					OPLUS_IC_FUNC_GAUGE_GET_QMAX
+					OPLUS_IC_FUNC_GAUGE_GET_QMAX_PASSED_Q
+					OPLUS_IC_FUNC_GAUGE_GET_DEEP_DISCHG_COUNT
+					OPLUS_IC_FUNC_GAUGE_SET_DEEP_DISCHG_COUNT
+					OPLUS_IC_FUNC_GAUGE_SET_DEEP_TERM_VOLT
+					OPLUS_IC_FUNC_GAUGE_GET_REG_INFO
+					OPLUS_IC_FUNC_GAUGE_GET_CALIB_TIME
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_SN
+					OPLUS_IC_FUNC_GAUGE_GET_DEEP_TERM_VOLT
+					OPLUS_IC_FUNC_GAUGE_GET_SILI_LIFETIME_STATUS
+					OPLUS_IC_FUNC_GAUGE_GET_SILI_LIFETIME_INFO
+					OPLUS_IC_FUNC_GAUGE_GET_MANU_DATE
+					OPLUS_IC_FUNC_GAUGE_GET_FIRST_USAGE_DATE
+					OPLUS_IC_FUNC_GAUGE_SET_FIRST_USAGE_DATE
+					OPLUS_IC_FUNC_GAUGE_GET_UI_CC
+					OPLUS_IC_FUNC_GAUGE_SET_UI_CC
+					OPLUS_IC_FUNC_GAUGE_GET_UI_SOH
+					OPLUS_IC_FUNC_GAUGE_SET_UI_SOH
+					OPLUS_IC_FUNC_GAUGE_GET_USED_FLAG
+					OPLUS_IC_FUNC_GAUGE_SET_USED_FLAG
+					OPLUS_IC_FUNC_GAUGE_SET_CALIB_TIME
+					OPLUS_IC_FUNC_GAUGE_SET_LAST_CC
+					OPLUS_IC_FUNC_GAUGE_GET_LAST_CC
+					OPLUS_IC_FUNC_GAUGE_GET_GAUGE_CAR_C
+					OPLUS_IC_FUNC_GAUGE_GET_GAUGE_TYPE
+					OPLUS_IC_FUNC_GAUGE_GET_DEC_FG_TYPE
+					OPLUS_IC_FUNC_GAUGE_GET_DEC_CV_SOH
+					OPLUS_IC_FUNC_GAUGE_GET_VCT
+					OPLUS_IC_FUNC_GAUGE_SET_VCT
+					OPLUS_IC_FUNC_GAUGE_SET_CUV_STATE
+					OPLUS_IC_FUNC_GAUGE_GET_CUV_STATE
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_IC_SN
+					OPLUS_IC_FUNC_GAUGE_GET_BATT_SOC_CENTI
+					OPLUS_IC_FUNC_GAUGE_GET_CIS_STATUS
+					OPLUS_IC_FUNC_GAUGE_GET_CIS_INFO
+					OPLUS_IC_FUNC_GAUGE_SET_BALANCE_MODE
+					OPLUS_IC_FUNC_GAUGE_GET_BALANCE_MODE
+					OPLUS_IC_FUNC_GAUGE_GET_STATE
+					OPLUS_IC_FUNC_GAUGE_GET_STATIC_INFO
+				>;
+
+				virqs = <
+					OPLUS_IC_VIRQ_ERR
+					OPLUS_IC_VIRQ_OFFLINE
+					OPLUS_IC_VIRQ_RESUME
+				>;
+			};
+
+			oplus_adsp_gauge_groups: oplus,oplus_adsp_gauge_groups {
+				functions = <
+					OPLUS_IC_FUNC_INIT
+					OPLUS_IC_FUNC_EXIT
+					OPLUS_IC_FUNC_REG_DUMP
+					OPLUS_IC_FUNC_SMT_TEST
+					OPLUS_IC_FUNC_GAUGE_GET_SUBBOARD_TEMP
+					OPLUS_IC_FUNC_GAUGE_GET_FCL_VOLT
+				>;
+
+				virqs = <
+					OPLUS_IC_VIRQ_ERR
+				>;
+			};
+		};
+	};
+
+	oplus_monitor: oplus,monitor {
+		compatible = "oplus,monitor";
+		oplus,topic-update-interval = <60000>;
+
+		track,fast_chg_break_t_thd = <2500>;
+		track,general_chg_break_t_thd = <300>;
+		track,voocphy_type = <TRACK_AP_SINGLE_CP_VOOCPHY>;
+		track,wired_max_power = <100000>;
+		track,wired_fast_chg_scheme = <0>;
+
+		track,wls_max_power = <50000>;
+		track,wls_bpp_chg_scheme = <0>;
+		track,wls_epp_chg_scheme = <0>;
+		track,wls_fast_chg_scheme = <0>;
+
+		track,gauge_status_ctrl;
+		track,external_gauge_num = <1>;
+		track,gauge_state_support;
+		track,gauge_reg_info_online_print;
+
+		track,gauge_max_cell_vol = <4600>;
+		track,gauge_max_charge_curr = <13000>;
+		track,gauge_max_dischg_curr = <6000>;
+		track,gauge_min_cell_temp = <30>;
+		track,gauge_max_cell_temp = <70>;
+		track,gauge_lifetime_support;
+		track,nominal_qmax1 = <4500>;
+		track,nominal_fcc1 = <8400>;
+		track,low_soc_monitor_ctrl;
+
+		track,volt_soc_gap_mv = <300>;
+		track,batt_grid_time_thd_s = <40>;
+		track,batt_grid_cap_low_ratio = <30>;
+		track,batt_grid_cap_high_ratio = <50>;
+		track,ui_grid_cap_low_ratio = <30>;
+		track,ui_grid_cap_high_ratio = <50>;
+		track,ui_chg_grid_cap_high_ratio = <130>;
+		track,ui_chg_grid_cap_low_ratio = <110>;
+		track,ui_grid_car_c_still_ratio = <5>;
+		track,ui_grid_still_thd_s = <60>;
+
+		track,gauge_cis_support;
+
+		track,track_ver = <TRACK_VER_4_0>;
+	};
+
+	oplus_battery_log: oplus,battery_log {
+		compatible = "oplus,battery_log";
+
+		oplus,battery_log_support;
+	};
+
+	oplus_smart_charge: oplus,smart_charge {
+		compatible = "oplus,smart_charge";
+		oplus,smart_chg_soh_support;
+		oplus,batt_extern_gauge_sn_support;
+		oplus,batt_soh_weighted_algorithm_support;
+	};
+
+	fuel_gauge: oplus,fuel_gauge {
+		compatible = "oplus,hal_fuel_gauge";
+		oplus,ic_type = <OPLUS_CHG_IC_GAUGE>;
+		oplus,ic_index = <1>;
+		oplus,batt_index = <1>;
+	};
+};
+
+&oplus_chg_comm {
+	oplus_spec,dec_step = <20>;
+	oplus_spec,dec-vol-cc-full-thr = <0 200 400 600 800 1000>;
+	oplus_spec,dec-vol-fv-full-mv = <0 20 40 40 60 60>;
+	oplus_spec,dec-vol-vct-mv = <0 20 40 40 60 60>;
+
+	oplus_spec,bdd-vbatdiff-mv = <50>;
+	oplus_spec,bdd-enter-current-ma = <100>;
+	oplus_spec,bdd-enter-voltage-mv = <200>;
+	oplus_spec,bdd-vbatdiff-timeout-min = <10080>;
+
+	oplus_spec,soc_down_ladder = <2 11 60 95 100 0 0 0 0 0>;
+	oplus_spec,soc_down_delay_hz_ladder = <20 20 40 60 150 300 0 0 0 0>;
+	oplus_spec,soc_down_chg_delay_hz_ladder = <90 40 40 60 150 300 0 0 0 0>;
+	oplus_spec,soc_down_default_delay_hz = <40>;
+
+	oplus,ui_soc_2_voltage_comp_mv = <30>;
+	oplus,ui_soc_3_voltage_comp_mv = <100>;
+	oplus_spec,support_boost_ic;
+	oplus,chg_shutdown_max_mv = <2500>;
+	oplus_spec,drop_soc_2_temp_ladder = <(-50) 0 0 0 0 0 0 0 0 0>;
+	oplus_spec,volt_diff_ladder_of_drop_soc_2 = <180 180 0 0 0 0 0 0 0 0>;
+	oplus_spec,keep_soc_2_temp_ladder = <(-200) (-50) 0 0 0 0 0 0 0 0>;
+	oplus_spec,volt_diff_ladder_of_keep_soc_2 = <130 140 150 0 0 0 0 0 0 0>;
+	oplus_spec,keep_soc_3_temp_ladder = <(-200) (-50) 0 0 0 0 0 0 0 0>;
+	oplus_spec,volt_diff_ladder_of_keep_soc_3 = <200 210 220 0 0 0 0 0 0 0>;
+	oplus_spec,back_rm_of_drop_soc_2 = <45>;
+	oplus_spec,back_rm_of_drop_soc_1 = <0>;
+	oplus_spec,load_current_of_drop_soc_2 = <1500>;
+	oplus_spec,load_current_of_drop_soc_1 = <2000>;
+	oplus_spec,current_limit_of_drop_soc_2 = <350>;
+	oplus_spec,volt_of_fast_drop_soc_1 = <2500>;
+	oplus_spec,support_uisoc_low_battery_control;
+
+	oplus_spec,vbat_uv_thr_mv = <2500>;
+	oplus_spec,vbat_charging_uv_thr_mv = <2500>;
+	oplus_spec,vbat_charging_uv_delata_mv = <0>;
+
+	oplus_spec,uv_dec_speed_tbl = <
+	/*               temp speed */
+	/* <10.0C 10s */ 100  10
+	/* <150C  15S */ 1500 15
+	>;
+
+	oplus_spec,tbatt_power_off_cali_temp = <0>;
+	oplus,vooc_show_ui_soc_decimal;
+	oplus_spec,poweroff_high_batt_temp = <720>;
+	oplus_spec,poweroff_emergency_batt_temp = <770>;
+	oplus,ui_soc_decimal_speedmin = <20>;
+
+	oplus,gauge_stuck_jump_support;
+	oplus,gauge_stuck_threshold = <15>;
+	oplus,gauge_stuck_time = <50>;
+
+	oplus_spec,batt_full_time = <60>;
+	oplus_spec,batt_full_low_soc = <99>;
+	oplus_spec,batt_full_low_soc_time = <600>;
+	oplus_spec,smooth_strategy_name = "bs";
+	smooth_strategy {
+		oplus_spec,blind_support;
+		oplus_spec,reserve_table_centipercent =
+			/* start(%) end(%) dischg_reserve(0.01%) full_reserve(0.01%) chg_reserve(0.01%) chg_split(%) */
+			<0   20  0   0   250 100>,
+			<21  85  200 0   250 100>,
+			<86  100 200 0   200 100>;
+	};
+};
+
+&tlmm {
+	qup_i2c13_data_oplus: qup-i2c13-data-state-oplus {
+		pins = "gpio64";
+		function = "qup3_se0_l0";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	qup_i2c13_clk_oplus: qup-i2c13-clk-state-oplus {
+		pins = "gpio65";
+		function = "qup3_se0_l1";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	qup_i2c13_pulldown: qup-i2c13-pulldown {
+		pins = "gpio64", "gpio65";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-pull-down;
+		output-low;
+	};
+
+	qup_i2c13_pullup: qup-i2c13-pullup {
+		pins = "gpio64", "gpio65";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-pull-up;
+		input-enable;
+	};
+};
+
+&qupv3_id_3 {
+	status = "okay";
+};
+
+&soc {
+	mpc7022_reg_cfg: mpc7022_reg_cfg {
+		status = "disabled";
+		fw_p0t3_cfg {
+			oplus,min-fw-version = /bits/ 8 <
+				0x01 0x00 0x02 0x50 0x30 0x74 0x33 0x00
+				0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+				0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+				0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+			>;
+			oplus,reg-configs = /bits/ 8 <
+				/* ASYNC|UNSEAL: write 0x401E byte3 bit3=1, RMW_MASK */
+				0x01 0x03 0x1E 0x40 0x03 0x01 0x08 0x08
+				0x89
+				/* ASYNC|UNSEAL: write 0x4027 len=32, RMW */
+				0x01 0x01 0x27 0x40 0x00 0x20
+				0x32 0x14 0x0A 0x00 0x2C 0x01 0xD0 0x07
+				0xDC 0x05 0xE8 0x03 0xF4 0x01 0x00 0x00
+				0xC8 0x00 0xF4 0x01 0x20 0x03 0x1E 0x00
+				0x1E 0x00 0x1E 0x00 0x1E 0x00 0xC8 0x00
+				0x41
+			>;
+		};
+
+		fw_p0t4_cfg {
+			oplus,min-fw-version = /bits/ 8 <
+				0x01 0x00 0x02 0x50 0x30 0x74 0x34 0x00
+				0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+				0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+				0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+			>;
+			oplus,reg-configs = /bits/ 8 <
+				/* ASYNC|UNSEAL: write 0x401E byte3 bit3=1, RMW_MASK */
+				0x01 0x03 0x1E 0x40 0x03 0x01 0x08 0x08
+				0x89
+				/* ASYNC|UNSEAL: write 0x4027 len=32, RMW */
+				0x01 0x01 0x27 0x40 0x00 0x20
+				0x32 0x14 0x0A 0x00 0x2C 0x01 0xD0 0x07
+				0xDC 0x05 0xE8 0x03 0xF4 0x01 0x00 0x00
+				0xC8 0x00 0xF4 0x01 0x20 0x03 0x1E 0x00
+				0x1E 0x00 0x1E 0x00 0x1E 0x00 0xC8 0x00
+				0x41
+			>;
+		};
+	};
+};
+
+&i2c13 {
+	status = "ok";
+	clock-frequency = <100000>;
+	pinctrl-names = "default", "sleep", "pulldown", "pullup";
+	pinctrl-0 = <&qup_i2c13_data_oplus>, <&qup_i2c13_clk_oplus>;
+	pinctrl-1 = <&qup_i2c13_sleep>;
+	pinctrl-2 = <&qup_i2c13_pulldown>;
+	pinctrl-3 = <&qup_i2c13_pullup>;
+
+	oplus_ext_gauge: mpc7022-battery@55 {
+		status = "okay";
+		compatible = "oplus,mpc7022-battery";
+		reg = <0x55>;
+
+		oplus,batt_num = <2>;
+		oplus,ic_type = <OPLUS_CHG_IC_GAUGE>;
+		oplus,ic_index = <0>;
+
+		oplus,cis_curr_thr = <20>;
+
+		oplus,balance-mode = <(MPC7022_BALANCE_MODE_DSG_BAL |
+				       MPC7022_BALANCE_MODE_BAL_PROT)>;
+
+		oplus,gauge-reg-cfg = <&mpc7022_reg_cfg>;
+	};
+};
+
+&battery_charger {
+	qcom,pmic_ftm_vph = "/sys/bus/spmi/drivers/pmic-spmi/0-00/c426000.spmi:pmk8850@0:vadc@9000/iio:device0/in_voltage_pmih010x_vph_pwr_input";
+	qcom,pmic_ftm_vbat = "/sys/bus/spmi/drivers/pmic-spmi/0-00/c426000.spmi:pmk8850@0:vadc@9000/iio:device0/in_voltage_pmih010x_vbat_sns_qbg_input";
+
+	oplus_adsp_gauge: oplus,adsp_gauge {
+		oplus,ic_type = <OPLUS_CHG_IC_GAUGE>;
+		oplus,ic_index = <0>;
+	};
+};
+
+&oplus_mms_wired {
+	oplus,series_batt_buck_eis_current_rate = <2>;
+};
+
+&pmih010x_gpios {
+	subboard_temp_gpio_default: subboard_temp_gpio_default {
+		pins = "gpio12";
+		function = "normal";
+		bias-high-impedance;
+		bias-disable;
+	};
+};
+
+&pmk8850_vadc {
+	/delete-node/ pmih010x_wls_therm;
+
+	subboard_temp_adc {
+		reg = <PMIH010X_ADC5_GEN4_AMUX4_GPIO12_100K_PU(1, PMIH010X_SID)>;
+		label = "subboard_temp_adc";
+		qcom,pre-scaling = <1 1>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+	};
+};

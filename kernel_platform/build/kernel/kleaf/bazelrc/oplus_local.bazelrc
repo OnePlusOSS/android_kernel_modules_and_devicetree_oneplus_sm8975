@@ -1,0 +1,3 @@
+# But enable --stamp so our modified stamp.bzl/_setup_env.sh can use date +%s
+# Our modifications in stamp.bzl and _setup_env.sh will intercept and use real date
+build --config=stamp

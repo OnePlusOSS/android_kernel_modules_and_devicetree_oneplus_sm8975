@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include "art-eva.dtsi"
+
+&msm_cvp {
+	qcom,allowed-clock-rates = <210000000 280000000 350000000 400000000 450000000 500000000 550000000>;
+};
+

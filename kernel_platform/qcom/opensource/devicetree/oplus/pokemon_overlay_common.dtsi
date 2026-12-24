@@ -1,0 +1,214 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+#include <dt-bindings/thermal/thermal_qti.h>
+
+&LS2B_E0 {
+	regulator-always-on;
+};
+
+&LS4B_E0 {
+	regulator-always-on;
+};
+
+&apps_rsc_drv2 {
+	rpmh-regulator-b1b-e0 {
+		compatible = "qcom,rpmh-vrm-regulator";
+		qcom,resource-name = "B1B_E0";
+		qcom,regulator-type = "pmic5-bob";
+		qcom,supported-modes =
+			<RPMH_REGULATOR_MODE_PASS
+			 RPMH_REGULATOR_MODE_AUTO
+			 RPMH_REGULATOR_MODE_HPM>;
+		qcom,mode-threshold-currents = <0 1000000 2000000>;
+		qcom,send-defaults;
+
+		BOB1: BOB1_E0: pmh0101_bob1: regulator-pmh0101-bob1 {
+			regulator-name = "pmh0101_bob1";
+			qcom,set = <RPMH_REGULATOR_SET_ALL>;
+			regulator-min-microvolt = <3008000>;
+			regulator-max-microvolt = <4000000>;
+			qcom,init-voltage = <3296000>;
+			qcom,init-mode = <RPMH_REGULATOR_MODE_AUTO>;
+		};
+	};
+
+	rpmh-regulator-b2b-e0 {
+		compatible = "qcom,rpmh-vrm-regulator";
+		qcom,resource-name = "B2B_E0";
+		qcom,regulator-type = "pmic5-bob";
+		qcom,supported-modes =
+			<RPMH_REGULATOR_MODE_PASS
+			 RPMH_REGULATOR_MODE_AUTO
+			 RPMH_REGULATOR_MODE_HPM>;
+		qcom,mode-threshold-currents = <0 1000000 2000000>;
+		qcom,send-defaults;
+
+		BOB2: BOB2_E0: pmh0101_bob2: regulator-pmh0101-bob2 {
+			regulator-name = "pmh0101_bob2";
+			qcom,set = <RPMH_REGULATOR_SET_ALL>;
+			regulator-min-microvolt = <2704000>;
+			regulator-max-microvolt = <3552000>;
+			qcom,init-voltage = <2720000>;
+			qcom,init-mode = <RPMH_REGULATOR_MODE_AUTO>;
+		};
+	};
+};
+
+&pmk8850_vadc {
+	pmh0101_flash_therm {
+		reg = <PMH0101_ADC5_GEN4_AMUX1_GPIO1_100K_PU(0, PMH0101_SID)>;
+		label = "pmh0101_flash_therm";
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+		qcom,adc-tm-type = <1>;
+	};
+
+	pmh0101_board_therm {
+		reg = <PMH0101_ADC5_GEN4_AMUX_THM5_100K_PU(0, PMH0101_SID)>;
+		label = "pmh0101_board_therm";
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+		qcom,adc-tm-type = <1>;
+	};
+
+	svooc_mos_therm {
+		reg = <PMH0101_ADC5_GEN4_AMUX4_GPIO12_100K_PU(0, PMH0101_SID)>;
+		label = "svooc_mos_therm";
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+		qcom,adc-tm-type = <1>;
+	};
+};
+
+&thermal_zones {
+	flash_temp {
+		thermal-sensors = <&pmk8850_vadc
+			PMH0101_ADC5_GEN4_AMUX1_GPIO1_100K_PU(0, PMH0101_SID)>;
+
+		trips {
+			active-config0 {
+				temperature = <125000>;
+				hysteresis = <1000>;
+				type = "passive";
+			};
+
+			active-config1 {
+				temperature = <125000>;
+				hysteresis = <1000>;
+				type = "passive";
+			};
+		};
+	};
+
+	board_temp {
+		thermal-sensors = <&pmk8850_vadc
+			PMH0101_ADC5_GEN4_AMUX_THM5_100K_PU(0, PMH0101_SID)>;
+
+		trips {
+			active-config0 {
+				temperature = <125000>;
+				hysteresis = <1000>;
+				type = "passive";
+			};
+
+			active-config1 {
+				temperature = <125000>;
+				hysteresis = <1000>;
+				type = "passive";
+			};
+		};
+	};
+
+    pmih010x-bcl-lvl1 {
+        cooling-maps {
+            lbat_lvl1 {
+                trip = <&b_bcl_lvl1>;
+// #ifdef OPLUS_FEATURE_MODEM_BCL
+                cooling-device = <&modem_bcl_mtpl_dsc 0 2>,
+                         <&modem_bcl 0 2>,
+// #endif /*OPLUS_FEATURE_MODEM_BCL*/
+                         <&msm_gpu 0 3>;
+            };
+        };
+    };
+
+    pmih010x-bcl-lvl2 {
+        cooling-maps {
+            lbat_gpu2 {
+                trip = <&b_bcl_lvl2>;
+                cooling-device = <&msm_gpu 0 14>;
+            };
+        };
+    };
+
+    pmh0101-bcl-lvl1 {
+        cooling-maps {
+            vph_lvl1 {
+                trip = <&bcl_lvl1>;
+                cooling-device = <&msm_gpu 0 10>;
+                };
+            };
+        };
+
+    pmh0101-bcl-lvl2 {
+        cooling-maps {
+            vph_gpu2 {
+                trip = <&bcl_lvl2>;
+                cooling-device = <&msm_gpu 0 14>;
+            };
+        };
+    };
+
+	svooc_mos_temp {
+		thermal-sensors = <&pmk8850_vadc
+			PMH0101_ADC5_GEN4_AMUX4_GPIO12_100K_PU(0, PMH0101_SID)>;
+
+		trips {
+			active-config0 {
+				temperature = <125000>;
+				hysteresis = <1000>;
+				type = "passive";
+			};
+
+			active-config1 {
+				temperature = <125000>;
+				hysteresis = <1000>;
+				type = "passive";
+			};
+		};
+	};
+};
+
+&trust_ui_vm_mem {
+	guarantee;
+};
+
+/* #ifdef OPLUS_FEATURE_CHG_BASIC */
+&thermal_zones {
+	socd {
+		/* polling period change 1s */
+		polling-delay-passive = <1000>;
+
+		trips {
+			socd-trip {
+				/* threshold: 5% power */
+				temperature = <95>;
+			};
+		};
+
+		cooling-maps {
+			socd_map {
+				trip = <&socd_trip>;
+				cooling-device =
+					/* change big core: 2.2G, super core 2.4G */
+					<&CPU0 THERMAL_NO_LIMIT 14>,
+					<&CPU3 THERMAL_NO_LIMIT 16>,
+					<&CPU6 THERMAL_NO_LIMIT 18>,
+					<&cdsp_sw 0 THERMAL_NO_LIMIT>,
+					<&msm_gpu 0 10>;
+			};
+		};
+	};
+};
+/* #endif OPLUS_FEATURE_CHG_BASIC */

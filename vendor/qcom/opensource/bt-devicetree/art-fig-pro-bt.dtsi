@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include "art-fig-bt.dtsi"
+
+&bluetooth {
+	compatible = "qcom,wcn8841-bt";
+};
+
+
+//spi instance
+&spi17 {
+	status = "disabled";
+	spi_cnss {
+		compatible = "qcom,spi-cnss-fig-pro";
+	};
+};

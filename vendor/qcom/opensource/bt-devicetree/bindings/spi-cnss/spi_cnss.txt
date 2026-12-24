@@ -1,0 +1,15 @@
+SPI CNSS driver for UWB
+
+-UWB protocol driver
+
+Required Properties:
+- compatible: "qcom,spi-cnss" or "qcom,spi-cnss-fig"
+
+Examples:
+	spi-cnss {
+		compatible = "qcom,spi-cnss"; // for Ganges
+	};                 
+	     OR
+	spi-cnss {
+		compatible = "qcom,spi-cnss-fig"; // for Congo
+	};

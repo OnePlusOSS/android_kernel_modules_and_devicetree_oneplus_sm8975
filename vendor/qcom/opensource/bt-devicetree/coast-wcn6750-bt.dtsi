@@ -1,0 +1,86 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include <dt-bindings/interconnect/qcom,coast.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/clock/qcom,rpmh.h>
+
+&pmxr2230_gpios {
+	bt_en: bt_en {
+		pins = "gpio10";
+		function = "normal";
+		input-disable;
+		output-enable;
+		bias-disable;
+		power-source = <1>;
+	};
+};
+
+&tlmm {
+	cnss_bt_sw_ctrl: cnss_wlan_sw_ctrl {
+		mux {
+			pins = "gpio102";
+			function = "wcn_sw_ctrl";
+		};
+	};
+};
+
+&soc {
+	bluetooth: bt_wcn6750 {
+		compatible = "qcom,wcn6750-bt";
+		qcom,wcn6450-bt;
+
+		/* Pinctrl configuration */
+		pinctrl-names = "bt_en", "sw_ctrl";
+		pinctrl-0 = <&bt_en>;
+		pinctrl-1 = <&cnss_bt_sw_ctrl>;
+
+		qcom,bt-reset-gpio = <&pmxr2230_gpios 10 0>; /* WLAN_BT Bluetooth Enable */
+		qcom,bt-sw-ctrl-gpio = <&tlmm 102 0>;  /* WCN_SW_CTRL */
+		qcom,wl-reset-gpio = <&tlmm 47 0>;     /* WLAN_EN */
+
+		/* List of GPIOs to be setup for interrupt wakeup capable*/
+		qcom,bt-vdd-io-supply = <&L7B>;      /* VDDIO_1P8 - 1.8V IO LDO */
+		qcom,bt-vdd-aon-supply = <&S3B>;     /* AON_0P8 - AON SMPS */
+		qcom,bt-vdd-dig-supply = <&S3B>;     /* BT_CXMX_0P8 - DIG SMPS */
+		qcom,bt-vdd-rfa-0p8-supply = <&S3B>; /* RFA_CMN_0P8 - RFA 0.8V SMPS */
+		qcom,bt-vdd-rfa-0p9-supply = <&S3B>; /* RFA_CMN_0P9 - RFA 0.9V SMPS */
+		qcom,bt-vdd-rfa1-supply = <&S1B>;    /* VDDRFA_1P7 - RFA 1.8V SMPS */
+		qcom,bt-vdd-rfa2-supply = <&S2B>;    /* VDDRFA_1P2 - RFA 1.2V SMPS */
+		qcom,bt-vdd-ipa-2p2-supply = <&S4B>; /* VDDR IPA 2P2 LDO */
+
+		qcom,bt-vdd-io-config = <1800000 1800000 0 1>;
+		qcom,bt-vdd-aon-config = <620000 1012000 0 1>;
+		qcom,bt-vdd-dig-config  = <620000 1012000 0 1>;
+		qcom,bt-vdd-rfa-0p8-config = <620000 1012000 0 1>;
+		qcom,bt-vdd-rfa-0p9-config = <620000 1012000 0 1>;
+		qcom,bt-vdd-rfa1-config = <1824000 1900000 0 1>;
+		qcom,bt-vdd-rfa2-config = <1200000 1352000 0 1>;
+		qcom,bt-vdd-ipa-2p2-config = <2200000 2700000 0 1>;
+	};
+};
+
+
+&uart4 {
+	status = "ok";
+};
+
+&slim_msm {
+	status =  "ok";
+	ngd@1 {
+		reg = <1>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		//slimbus child nodes
+		slimbus: btfmslim-driver {
+			compatible = "slim217,221";
+			reg = <1 0>;
+			qcom,btslim-address  = <0x0>;
+			qcom,btslimtx-channels = <159 160>;
+			qcom,btslimrx-channels = <157 158>;
+		};
+	};
+};
+

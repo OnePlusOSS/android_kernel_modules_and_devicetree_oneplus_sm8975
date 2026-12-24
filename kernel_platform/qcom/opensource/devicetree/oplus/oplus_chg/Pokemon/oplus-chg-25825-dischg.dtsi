@@ -1,0 +1,210 @@
+&pmih010x_eusb2_repeater {
+	qcom,param-override-seq = <0x0e 0x51 0x07 0x53 0x03 0x54 0x02 0x55 0x04 0x57>;
+	qcom,host-param-override-seq = <0x0e 0x51 0x07 0x53 0x04 0x54 0x03 0x55 0x05 0x57>;
+};
+
+&usb0 {
+	qcom,wcd_usbss = <&wcd_usbss>;
+	dwc3@a600000 {
+		maximum-speed = "super-speed";
+		snps,usb2-lpm-disable;
+		snps,usb2-gadget-lpm-disable;
+	};
+};
+
+&battery_charger {
+	qcom,otg_boost_src = <0>; /* 0:plat_pmic 1:external */
+
+	oplus_adsp_reverse_chg: oplus,adsp_reverse_chg {
+		oplus,ic_type = <OPLUS_CHG_IC_REVERSE>;
+		oplus,ic_index = <0>;
+	};
+};
+
+&pmih010x_bcl {
+	bcl,support_track;
+	bcl,support_dynamic_vbat;
+	bcl,dynamic_vbat_data = <(-50) 3200 3200 3050
+		100 3250 3250 3050
+		1000 3100 3150 3000>;
+	bcl,support_dynamic_vbat_compensation;
+	bcl,dynamic_vbat_data_compensation = <(-50) 50 100 150
+		100 50 100 150
+		1000 50 100 150>;
+	bcl,vbat_manual_restore_delay_ms = <15000>;
+	bcl,vbat_auto_restore_delay_ms = <100000>;
+	bcl,dynamic_vbat_data_alt = <(-50) 2950 2900 2600
+		100 2900 2850 2500
+		1000 2800 2700 2400>;
+};
+
+&pmh0101_bcl {
+	bcl,support_track;
+	bcl,support_dynamic_vbat;
+	bcl,dynamic_vbat_data = <(-50) 3300 3200 3050
+		100 3250 3150 3050
+		1000 3150 3050 2900>;
+	bcl,support_dynamic_vbat_compensation;
+	bcl,dynamic_vbat_data_compensation = <(-50) 50 100 150
+		100 50 100 150
+		1000 50 100 150>;
+	bcl,vbat_manual_restore_delay_ms = <15000>;
+	bcl,vbat_auto_restore_delay_ms = <100000>;
+	bcl,dynamic_vbat_data_alt = <(-50) 2950 2800 2500
+		100 2900 2700 2400
+		1000 2800 2550 2300>;
+};
+
+&ibat_lvl0 {
+	temperature = <10000>;
+};
+
+&ibat_lvl1 {
+	temperature = <11000>;
+};
+
+&regulator_ocp_notifier {
+	periph-d40-supply = <0>;
+	periph-d41-supply = <0>;
+	periph-d42-supply = <0>;
+	periph-d43-supply = <0>;
+	periph-d44-supply = <0>;
+	periph-d45-supply = <0>;
+	periph-d46-supply = <0>;
+};
+
+&soc {
+	oplus_chg_core {
+		oplus-reverse {
+			sc8527_reverse_chg: oplus,sc8527_reverse_chg {
+				functions = <
+					OPLUS_IC_FUNC_INIT
+					OPLUS_IC_FUNC_EXIT
+					OPLUS_IC_FUNC_REG_DUMP
+					OPLUS_IC_FUNC_SMT_TEST
+					OPLUS_IC_FUNC_GET_REVERSE_ENABLE
+					OPLUS_IC_FUNC_SET_REVERSE_SRC_PDO
+					OPLUS_IC_FUNC_GET_REVERSE_CHG_SVID
+					OPLUS_IC_FUNC_GET_RVS_CHG_MSG
+					OPLUS_IC_FUNC_GET_SINK_REQ_PDO
+					OPLUS_IC_FUNC_SET_NORMAL_REVERSE_HW_OCP
+				>;
+				virqs = <
+					OPLUS_IC_VIRQ_ERR
+					OPLUS_IC_VIRQ_ONLINE
+					OPLUS_IC_VIRQ_OFFLINE
+					OPLUS_IC_VIRQ_REVERSE_ENABLE
+					OPLUS_IC_VIRQ_HIGH_REVERSE_ENABLE
+					OPLUS_IC_VIRQ_HARD_RESET
+					OPLUS_IC_VIRQ_SINK_REQ_MSG
+				>;
+			};
+		};
+	};
+
+	oplus_reverse_virtual_cp: oplus,reverse_virtual_cp {
+		compatible = "oplus,virtual_cp";
+		oplus,ic_type = <OPLUS_CHG_IC_VIRTUAL_CP>;
+		oplus,ic_index = <0>;
+		oplus,cp_ic = <&oplus_sc8527_cp>;
+		oplus,input_curr_max_ma = <3000>;
+		oplus,cp_ic_connect = <OPLUS_CHG_IC_CONNECT_PARALLEL>;
+		oplus,main_cp = <0>;
+	};
+
+	oplus_chg_reverse: oplus,reverse_charge {
+		compatible = "oplus,reverse_charge";
+		oplus,cp_ic = <&oplus_reverse_virtual_cp>;
+		oplus,reverse_ic = <&oplus_virtual_reverse_chg>;
+		oplus,buck_ic = <&oplus_virtual_buck>;
+		oplus,use_cp_reverse;
+		oplus,use_high_reverse_awake;
+		oplus_spec,reverse-uisoc-limit = <65 75 85 90>;
+		oplus_spec,reverse-temp-limit = <0 100 400 430>;
+		oplus_spec,reverse-vbus-limit = <7300 7400 7500 7500 7700>;
+		oplus_spec,reverse-vbat-limit = <2700 3300 3900>;
+		oplus,reverse_ibus_lower_oplus = <100>;
+		oplus,reset_watchdog_time = <5000>;
+
+		oplus_spec,last-uisoc-limit = <1 20>;
+		oplus_spec,last-current = <500 1000>;
+		oplus,reverse_disable_pdo = <5000 1000>;
+
+		oplus,reverse_hardreset_limit = <
+			9000 3000
+			9000 2500
+			9000 2000
+			9000 1500
+			9000 1200
+			5000 2000>;
+
+		oplus,reverse_vbus_pdo_limit_list = <
+			5000 2000
+			9000 1200
+			9000 1500
+			9000 2000
+			9000 2000
+			9000 3000>;
+
+		oplus,normal_reverse_hw_ocp = <
+			500 500
+			1000 1400
+			1500 1700
+			2000 2300>;
+
+		oplus_spec,reverse-led-on-limit = <9000 1200>;
+		oplus_spec,reverse-authenticate-limit = <5000 1000>;
+		oplus_spec,reverse-over-ibus-limit = <5000 1000>;
+
+		oplus,reverse_uisoc_pdo_limit_list {
+			reverse_uisoc_range_min_pdo_limit_list {
+				temp_level_range_cold = <5000 1000>;
+				temp_level_range_cool = <5000 2000>;
+				temp_level_range_normal = <5000 2000>;
+				temp_level_range_warm = <5000 1000>;
+				temp_level_range_high = <5000 1000>;
+			};
+
+			reverse_uisoc_range_mid_pdo_limit_list {
+				temp_level_range_cold = <5000 2000>;
+				temp_level_range_cool = <9000 1200>;
+				temp_level_range_normal = <9000 2000>;
+				temp_level_range_warm = <9000 1000>;
+				temp_level_range_high = <5000 1000>;
+			};
+
+			reverse_uisoc_range_normal_pdo_limit_list {
+				temp_level_range_cold = <5000 2000>;
+				temp_level_range_cool = <9000 1200>;
+				temp_level_range_normal = <9000 2500>;
+				temp_level_range_warm = <9000 1000>;
+				temp_level_range_high = <5000 1000>;
+			};
+
+			reverse_uisoc_range_mid_high_pdo_limit_list {
+				temp_level_range_cold = <5000 2000>;
+				temp_level_range_cool = <9000 1200>;
+				temp_level_range_normal = <9000 3000>;
+				temp_level_range_warm = <9000 1000>;
+				temp_level_range_high = <5000 1000>;
+			};
+
+			reverse_uisoc_range_high_pdo_limit_list {
+				temp_level_range_cold = <5000 2000>;
+				temp_level_range_cool = <9000 1200>;
+				temp_level_range_normal = <9000 3000>;
+				temp_level_range_warm = <9000 1000>;
+				temp_level_range_high = <5000 1000>;
+			};
+		};
+	};
+
+	oplus_virtual_reverse_chg: oplus,virtual_reverse_chg {
+		compatible = "oplus,virtual_reverse_chg";
+		oplus,reverse_chg_ic = <&oplus_adsp_reverse_chg>;
+		oplus,reverse_chg_ic_index = <0 1 2>;
+		oplus,reverse_chg_ic_func_group = <&sc8527_reverse_chg>;
+		oplus,ic_type = <OPLUS_CHG_IC_VIRTUAL_REVERSE>;
+		oplus,ic_index = <0>;
+	};
+};

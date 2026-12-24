@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/qcom,art-gcc.h>
+#include <dt-bindings/clock/qcom,art-camcc.h>
+#include <dt-bindings/clock/qcom,art-cambistmclkcc.h>
+#include <dt-bindings/interconnect/qcom,art.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+#include <dt-bindings/clock/qcom,rpmh.h>
+
+#include "art-camera-sensor.dtsi"
+/ {
+	model = "Qualcomm Technologies, Inc. art SoC";
+	compatible = "qcom,art", "qcom,art-rcm", "qcom,artp",
+		"qcom,artp-rcm", "qcom,art-cdp", "qcom,artp-cdp",
+		"qcom,art-mtp", "qcom,art-atp",	"qcom,artp-atp",
+		"qcom,mtp", "qcom,artp-mtp", "qcom,omtp",
+		"qcom,artp-omtp", "qcom,art-omtp", "qcom,rcm";
+	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
+	qcom,board-id = <8 0>, <0x108 0>, <0x10008 0>, <0x10108 0>, <0x10208 0>,
+		<0x208 0>, <0x20008 0>, <0x30008 0>, <0x30108 0>, <0x31 0>, <0x10031 0>,
+		<1 0>, <0x21 0>, <15 0>, <0x20015 0>, <11 0>, <0x1000B 0>,
+		<0x10000021 0>, <0x10000001 0>, <0x10010108 0>, <0x10020008 0>,
+		<0x10010208 0>, <0x10030108 0>, <0x10010008 0>, <0x10030008 0>,
+		<0x10010031 0>, <0x10010015 0>, <0x10020015 0>, <0x20001 0>,
+		<0x30001 0x0>, <0x30015 0x0>;
+};

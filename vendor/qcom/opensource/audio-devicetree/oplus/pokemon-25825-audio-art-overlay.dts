@@ -1,0 +1,12 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/oplus/hw-id.h>
+#include "../art-audio-mtp.dts"
+#include "art-audio-overlay-common.dtsi"
+#include "pokemon-25825-audio-art-overlay.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Art MTP,pokemon";
+	oplus,project-id = <25825 25875>;
+};

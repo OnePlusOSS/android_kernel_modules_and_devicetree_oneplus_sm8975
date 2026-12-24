@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/soc/qcom,ipcc.h>
+#include <dt-bindings/interconnect/qcom,art.h>
+#include <dt-bindings/clock/qcom,art-videocc.h>
+#include <dt-bindings/clock/qcom,art-gcc.h>
+#include <dt-bindings/clock/qcom,art-evacc.h>
+#include <dt-bindings/arm/msm/qti-smmu-proxy-dt-ids.h>
+#include "art-eva-v2.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Art";
+	compatible = "qcom,art";
+	qcom,msm-id = <707 0x20000>, <708 0x20000>;
+	qcom,board-id = <0 0>, <0x21 0>, <1 0>, <8 0>, <11 0>, <0x15 0>,
+			<0x10108 0>, <0x10031 0>, <0x20008 0>, <0x2000B 0>, <0x30008 0>;
+};

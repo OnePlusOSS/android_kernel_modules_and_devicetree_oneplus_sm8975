@@ -1,0 +1,10 @@
+#
+# Oplus touch platform (T-Series IC) driver configuration
+#
+
+config TOUCHSCREEN_OPLUS_TS
+    tristate "Oplus touch platform (T-Series IC)"
+    default n
+    help
+      Say Y here if you have Oplus T Series touch panel.
+      If unsure, say N.

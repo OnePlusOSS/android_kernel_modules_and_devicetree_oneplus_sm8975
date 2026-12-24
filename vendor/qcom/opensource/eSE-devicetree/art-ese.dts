@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+		model = "Qualcomm Technologies, Inc. Art SoC";
+		compatible =  "qcom,art";
+		qcom,msm-id = <707 0x10000>, <707 0x20000>,
+				<708 0x10000>, <708 0x20000>;
+		qcom,board-id = <0x21 0>, <1 0>, <8 0>, <11 0>, <0x15 0>,
+				<0x10008 0>, <0x10010008 0>,
+				<0x1000B 0>, <0x1001000B 0>,
+				<0x10108 0>, <0x10010108 0>,
+				<0x10031 0>, <0x10010031 0>,
+				<0x20001 0>,
+				<0x20008 0>, <0x10020008 0>,
+				<0x2000B 0>, <0x1002000B 0>,
+				<0x30008 0>, <0x10030008 0>,
+				<0x3000b 0>;
+};
+
+&soc {
+		st54spi_gpio {
+				status = "disabled";
+				compatible = "st,st54spi_gpio";
+				/* gpio used as SE_nRESET */
+				gpio-power_nreset = <&tlmm 46 0x00>;
+		};
+};

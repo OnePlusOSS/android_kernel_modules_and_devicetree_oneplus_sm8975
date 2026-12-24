@@ -1,0 +1,59 @@
+load("@rules_devicetree//devicetree:devicetree_library.bzl", "devicetree_library")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load(":define_mem.bzl", "define_mem")
+
+define_mem("pineapple", "consolidate")
+
+define_mem("pineapple", "perf")
+
+define_mem("sun", "consolidate")
+
+define_mem("sun", "perf")
+
+define_mem("parrot", "consolidate")
+
+define_mem("parrot", "perf")
+
+define_mem("monaco", "consolidate")
+
+define_mem("monaco", "perf")
+
+define_mem("canoe", "consolidate")
+
+define_mem("canoe", "perf")
+
+define_mem("vienna", "consolidate")
+
+define_mem("vienna", "perf")
+
+define_mem("lahaina", "consolidate")
+
+define_mem("lahaina", "perf")
+
+define_mem("art", "consolidate")
+
+define_mem("art", "perf")
+
+define_mem("art16k", "consolidate")
+
+define_mem("art16k", "perf")
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+ddk_headers(
+    name = "rmnet_mem_headers",
+    hdrs = glob([
+        "include/uapi/linux/*.h",
+    ]),
+    includes = ["."],
+)
+
+devicetree_library(
+    name = "datarmnet_ext_mem_dt_headers",
+    hdrs = [":rmnet_mem_headers"],
+    includes = ["."],
+)

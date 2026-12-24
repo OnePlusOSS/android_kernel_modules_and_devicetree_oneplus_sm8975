@@ -1,0 +1,26 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+load(":define_perf_tether.bzl", "define_perf_tether")
+
+define_perf_tether("sun", "consolidate")
+
+define_perf_tether("sun", "perf")
+
+define_perf_tether("canoe", "consolidate")
+
+define_perf_tether("canoe", "perf")
+
+define_perf_tether("vienna", "consolidate")
+
+define_perf_tether("vienna", "perf")
+
+define_perf_tether("lahaina", "consolidate")
+
+define_perf_tether("lahaina", "perf")
+
+define_perf_tether("art", "consolidate")
+
+define_perf_tether("art", "perf")
+
+define_perf_tether("art16k", "consolidate")
+
+define_perf_tether("art16k", "perf")

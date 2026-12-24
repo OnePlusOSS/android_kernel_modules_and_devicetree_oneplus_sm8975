@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2018-2020 Oplus. All rights reserved.
+
+config OPLUS_FEATURE_SCHED_ASSIST
+	tristate "sched assist"
+	default n
+	help
+	  turning sched for ui, render and so on to improve UX
+
+config OPLUS_BINDER_STRATEGY
+	tristate "binder optimization strategy"
+	depends on OPLUS_FEATURE_SCHED_ASSIST
+	default OPLUS_FEATURE_SCHED_ASSIST
+	help
+	  Customized binder optimization strategy.
+
+config OPLUS_LOCKING_STRATEGY
+	tristate "locking strategy"
+	depends on OPLUS_FEATURE_SCHED_ASSIST
+	default OPLUS_FEATURE_SCHED_ASSIST
+	help
+	  Customized locking optimization strategy.
+
+config OPLUS_FEATURE_HEALTHINFO
+	tristate "config healthinfo"
+	default n
+	help
+	  define this config to init  healthinfo.
+
+config OPLUS_FEATURE_CPU_JANKINFO
+	tristate "config oplus_schedinfo"
+	default n
+	help
+	  define this config to enable oplus_schedinfo.
+
+config LOCKING_PROTECT
+	bool "locking protect"
+	depends on OPLUS_FEATURE_SCHED_ASSIST
+	default n
+	help
+	   protect locking protect.
+config LOCKING_LAST_ENTITY
+	bool "locking last entity"
+	depends on LOCKING_PROTECT
+	default n
+	help
+	   schedule locking last entity
+config PCPU_RWSEM_LOCKING_PROTECT
+	bool "percpu-rwsem locking protect"
+	depends on LOCKING_PROTECT
+	default n
+	help
+	   percpu-rwsem protect locking protect.
+config HMBIRD_SCHED_BPF
+	bool "hmbird bpf scheduling policy(base on ext scheduler)"
+	default n
+	depends on SCHED_CLASS_EXT
+	help
+	  This option enables bpf-scheduler policy depend on class sched_ext (SCX)
+	  which allows scheduling policies to be implemented as BPF programs.
+	  We provide customization capabilities based on sched_ext_class, allowing
+	  the design and implementation of specialized scheduling policies tailored
+	  to specific scenarios.
+

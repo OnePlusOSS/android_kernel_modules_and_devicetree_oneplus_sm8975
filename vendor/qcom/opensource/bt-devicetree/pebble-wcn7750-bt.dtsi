@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include <dt-bindings/interconnect/qcom,pebble.h>
+#include <dt-bindings/clock/qcom,rpmh.h>
+
+&pmh0104_c_gpios {
+	bt_en: bt_en {
+		pins = "gpio6";
+		function = "normal";
+		input-disable;
+		output-enable;
+		bias-disable;
+		power-source = <1>;
+	};
+	bt_fmd_clk_en: bt_fmd_clk_en {
+		pins = "gpio8";
+		function = "normal";
+		input-enable;
+		output-disable;
+		bias-disable;
+		power-source = <1>;
+	};
+};
+
+&tlmm {
+	cnss_bt_sw_ctrl: cnss_wlan_sw_ctrl {
+		mux {
+			pins = "gpio18";
+			function = "wcn_sw_ctrl";
+		};
+	};
+};
+
+&soc {
+	bluetooth: bt_wcn7750 {
+			compatible = "qcom,wcn7750-bt";
+			nvmem-cells = <&fmd_set>, <&fmd_chg_pon>, <&fmd_cnt2_stop>;
+			nvmem-cell-names = "fmd_set", "fmd_chg_pon", "fmd_cnt2_stop";
+			clocks = <&rpmhcc RPMH_RF_CLK1>;
+			clock-names = "bt_rf_clk1";
+			qcom,wcn7750-bt;
+			pinctrl-names = "bt_en", "sw_ctrl", "bt_fmd_clk_en";
+			pinctrl-0 = <&bt_en>;
+			pinctrl-1 = <&cnss_bt_sw_ctrl>;
+			pinctrl-2 = <&bt_fmd_clk_en>;
+			/* List of GPIOs to be setup for interrupt wakeup capable*/
+			mpm_wake_set_gpios = <18>;
+			qcom,wl-reset-gpio = <&pmh0104_c_gpios 7 0>; /* WL_EN */
+			qcom,bt-sw-ctrl-gpio = <&tlmm 18 0>; /* SW_CTRL */
+			qcom,bt-fmd-clk-gpio = <&pmh0104_c_gpios 8 0>; /* FMD_CLK_CTRL */
+			qcom,bt-reset-gpio = <&pmh0104_c_gpios 6 0>; /* BT_EN */
+
+			qcom,bt-vdd-io-supply      = <&L4G>; /* WCN_1P8_IO */
+			qcom,bt-vdd-aon-supply     = <&L2D>; /* AON LDO */
+			qcom,bt-vdd-rfacmn-supply  = <&S9D>; /* RF 0p8/CMN */
+			qcom,bt-vdd-dig-supply     = <&S9D>; /* BT LDO/BT_CX_MX */
+			qcom,bt-vdd-rfa-0p8-supply = <&L6K>; /* RFA 0p8 / AV91C_VDD */
+			qcom,bt-vdd-rfa1-supply    = <&S4C>; /* RFA 1p7 */
+			qcom,bt-vdd-rfa2-supply    = <&S7G>; /* RFA 1p2 */
+			qcom,bt-vdd-ipa-2p2-supply = <&S3C>; /* WCN_2p2_RFA */
+
+			qcom,bt-vdd-io-config      = <1200000 1200000 0 1 1>;
+			qcom,bt-vdd-aon-config     = <1800000 1800000 0 1 1>;
+			qcom,bt-vdd-rfacmn-config  = <696000 1372000 0 1 1>;
+			qcom,bt-vdd-dig-config     = <696000 1372000 0 1 1>;
+			qcom,bt-vdd-rfa-0p8-config = <1776000 1776000 0 1 1>;
+			qcom,bt-vdd-rfa1-config    = <1824000 2040000 0 1 1>;
+			qcom,bt-vdd-rfa2-config    = <1256000 1372000 0 1 1>;
+			qcom,bt-vdd-ipa-2p2-config = <2156000 2700000 0 1 1>;
+	};
+};
+
+&swr4 {
+	btswr_slave: btswr-slave {
+		compatible = "qcom,btfmswr_slave";
+		reg = <0x02 0x08170220>;
+		qcom,use-diff-intf-idx-for-rx-tx = <0x1>;
+	};
+};
+
+//BT uart instance
+&uart18 {
+	status = "ok";
+};
+

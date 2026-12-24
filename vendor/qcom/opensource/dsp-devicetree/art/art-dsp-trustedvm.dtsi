@@ -1,0 +1,97 @@
+#include <dt-bindings/soc/qcom,ipcc.h>
+#include <dt-bindings/mailbox/qcom-ipcc-canoe.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
+&soc {
+	/* IOMMU Config */
+	#address-cells = <2>;
+	#size-cells = <2>;
+
+	fastrpc_gen_pool_region: fastrpc_gen_pool_region {
+		iommu-addresses = <&fastrpc_compute_cb1 0x0 0x8000 0x0 0x10FFF>;
+	};
+
+	fastrpc_far_region: fastrpc_far_region {
+		iommu-addresses = <&fastrpc_compute_cb3 0x0 0x0 0x3 0xFFFFFFFF>;
+	};
+
+	fastrpc_compute_cb1: compute-cb@11 {
+		compatible = "qcom,fastrpc-compute-cb";
+		reg = <11>;
+		iommus = <&apps_smmu 0x080B 0x0000>;
+		memory-region = <&fastrpc_gen_pool_region>;
+		qcom,iommu-faults = "stall-disable", "HUPCF";
+		dma-coherent;
+		qcom,iova-best-fit;
+		qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+		qrtr-gen-pool = <&fastrpc_compute_cb1>;
+		frpc-gen-addr-pool = <0x8000 0x9000>; /* 4KB pool starting at 32KB */
+		pd-type = <9>;	/* USER_UNSIGNEDPD_POOL */
+		alloc-size-range = /bits/ 64 <0x4000000 0x3FFFFFFFF>;
+		qcom,dsp-iova-format = <1>;
+		ubs = <34>;
+		label = "cdsp";
+	};
+
+	fastrpc_compute_cb2: compute-cb@13 {
+		compatible = "qcom,fastrpc-compute-cb";
+		reg = <13>;
+		iommus = <&apps_smmu 0x080D 0x0000>;
+		qcom,iommu-faults = "stall-disable", "HUPCF";
+		dma-coherent;
+		qcom,iova-best-fit;
+		qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+		pd-type = <9>;	/* USER_UNSIGNEDPD_POOL */
+		alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
+		qcom,dsp-iova-format = <1>;
+		ubs = <34>;
+		label = "cdsp";
+	};
+
+	fastrpc_compute_cb3: compute-cb@14 {
+		compatible = "qcom,fastrpc-compute-cb";
+		reg = <14>;
+		iommus = <&apps_smmu 0x080E 0x0000>;
+		memory-region = <&fastrpc_far_region>;
+		qcom,iommu-faults = "stall-disable", "HUPCF";
+		dma-coherent;
+		qcom,iova-best-fit;
+		qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+		qcom,nsessions = <32>;
+		pd-type = <10>;	/* EXT_MAP_PD_TYPE */
+		alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
+		qcom,dsp-iova-format = <1>;
+		ubs = <40>;
+		label = "cdsp";
+	};
+
+	fastrpc_compute_cb4: compute-cb@10 {
+		compatible = "qcom,fastrpc-compute-cb";
+		reg = <10>;
+		iommus = <&apps_smmu 0x0C0A 0x0080>;
+		qcom,iommu-faults = "stall-disable", "HUPCF";
+		dma-coherent;
+		qcom,iova-best-fit;
+		qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+		pd-type = <1>;	/* ROOT_PD */
+		alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
+		qcom,dsp-iova-format = <1>;
+		ubs = <34>;
+		label = "adsp";
+	};
+
+	qrtr_genpool: qrtr-genpool {
+		compatible = "qcom,qrtr-genpool";
+		gen-pool = <&fastrpc_compute_cb1>;
+		ss-name = "cdsp";
+		interrupt-parent = <&ipcc_mproc_ns1>;
+		interrupts = <IPCC_MPROC_CDSP 0 IRQ_TYPE_EDGE_RISING>,
+				<IPCC_MPROC_CDSP 1 IRQ_TYPE_EDGE_RISING>;
+		mboxes = <&ipcc_mproc_ns1 IPCC_MPROC_CDSP 0>,
+				<&ipcc_mproc_ns1 IPCC_MPROC_CDSP 1>;
+	};
+};
+
+&non_devices_common {
+	required-subnodes-dsp = <&qrtr_genpool &fastrpc_compute_cb1 &fastrpc_compute_cb2 &fastrpc_compute_cb3 &fastrpc_compute_cb4>;
+};

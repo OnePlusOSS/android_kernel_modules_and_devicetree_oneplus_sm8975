@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include "art-camera.dtsi"
+
+&cam_sensor_mclk0_active {
+	/* TEST_MCLK0 */
+	mux {
+		pins = "gpio95";
+		function = "cam_mclk";
+	};
+
+	config {
+		pins = "gpio95";
+		bias-disable; /* No PULL */
+		drive-strength = <2>; /* 2 MA */
+	};
+};
+
+&cam_sensor_mclk0_suspend {
+	/* TEST_MCLK0 */
+	mux {
+		pins = "gpio95";
+		function = "cam_mclk";
+	};
+
+	config {
+		pins = "gpio95";
+		bias-pull-down; /* PULL DOWN */
+		drive-strength = <2>; /* 2 MA */
+	};
+};
+
+/delete-node/ &cam_sensor_mclk6_active;
+/delete-node/ &cam_sensor_mclk6_suspend;
+
+/delete-node/ &cam_sensor_mclk7_active;
+/delete-node/ &cam_sensor_mclk7_suspend;
+
+&cam_csiphy0 {
+	csi-vdd-1p2-supply = <&L3G>;
+	csi-vdd-0p9-supply = <&L1D>;
+	rgltr-min-voltage = <1080000 830000>;
+	rgltr-max-voltage = <1320000 920000>;
+	rgltr-load-current = <16780 101540>;
+};
+
+&cam_csiphy1 {
+	csi-vdd-1p2-supply = <&L3G>;
+	csi-vdd-0p9-supply = <&L1D>;
+	rgltr-min-voltage = <1080000 830000>;
+	rgltr-max-voltage = <1320000 920000>;
+	rgltr-load-current = <16780 101540>;
+};
+
+&cam_csiphy2 {
+	csi-vdd-1p2-supply = <&L3G>;
+	csi-vdd-0p9-supply = <&L3I>;
+	rgltr-min-voltage = <1080000 825000>;
+	rgltr-max-voltage = <1320000 925000>;
+	rgltr-load-current = <16780 101540>;
+};
+
+&cam_csiphy3 {
+	csi-vdd-1p2-supply = <&L3G>;
+	csi-vdd-0p9-supply = <&L1D>;
+	rgltr-min-voltage = <1080000 830000>;
+	rgltr-max-voltage = <1320000 920000>;
+	rgltr-load-current = <8390 50770>;
+};
+
+&cam_csiphy4 {
+	csi-vdd-1p2-supply = <&L3G>;
+	csi-vdd-0p9-supply = <&L3I>;
+	rgltr-min-voltage = <1080000 825000>;
+	rgltr-max-voltage = <1320000 925000>;
+	rgltr-load-current = <16780 101540>;
+};
+
+&cam_csiphy5 {
+	status = "disabled";
+};
+
+&cam_cci2 {
+	status = "disabled";
+};
+
+&cam_cpas {
+	client-names =
+	"csiphy0", "csiphy1", "csiphy2", "csiphy3", "csiphy4",
+	"cci0", "cci1", "csid0", "csid1", "csid2", "csid3", "csid4",
+	"ife0", "ife1", "ife2", "ife3", "ife4",
+	"ipe0", "rt-cdm0", "rt-cdm1", "rt-cdm2", "rt-cdm3", "rt-cdm4",
+	"cam-cdm-intf0", "icp0", "icp1", "ofe0", "cre0",
+	"jpeg-dma0", "jpeg-enc0", "tpg13", "tpg14", "tpg15", "cpp0";
+};

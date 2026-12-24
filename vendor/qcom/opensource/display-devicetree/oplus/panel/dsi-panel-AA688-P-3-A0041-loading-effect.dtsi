@@ -1,0 +1,139 @@
+/***************************************************************
+** Copyright (C), 2026, OPLUS Mobile Comm Corp., Ltd
+**
+** Description : Display effect common config
+** Version : 1.0
+** Date : 2026/05/07
+******************************************************************/
+				qcom,mdss-dsi-loading-effect-1-command = [
+					/* Loading On 110% */
+					39 00 00 40 00 00 04 FF 5A A5 76
+					39 00 00 40 00 00 02 80 29
+					39 00 00 40 00 00 02 81 00
+					39 00 00 40 00 00 04 85 08 10 82
+					39 00 00 40 00 00 02 9C 80
+					39 00 00 40 00 00 02 9D 01
+					39 00 00 40 00 00 10 8F FF 0B 0B AF AF FF AF AF AF AF FE AF AF AF AE
+					39 00 00 40 00 00 04 FF 5A A5 00
+					39 00 00 00 00 00 02 B4 00
+				];
+				qcom,mdss-dsi-loading-effect-2-command = [
+					/* Loading On 110% */
+					39 00 00 40 00 00 04 FF 5A A5 76
+					39 00 00 40 00 00 02 80 29
+					39 00 00 40 00 00 02 81 00
+					39 00 00 40 00 00 04 85 08 10 82
+					39 00 00 40 00 00 02 9C 80
+					39 00 00 40 00 00 02 9D 01
+					39 00 00 40 00 00 10 8F FF 0B 0B AF AF FF AF AF AF AF FE AF AF AF AE
+					39 00 00 40 00 00 04 FF 5A A5 00
+					39 00 00 00 00 00 02 B4 00
+				];
+				qcom,mdss-dsi-loading-effect-3-command = [
+				];
+				qcom,mdss-dsi-loading-effect-4-command = [
+				];
+				qcom,mdss-dsi-loading-effect-off-command = [
+					/* Loading On 130% */
+					39 00 00 40 00 00 04 FF 5A A5 76
+					39 00 00 40 00 00 02 80 29
+					39 00 00 40 00 00 02 81 00
+					39 00 00 40 00 00 04 85 08 10 82
+					39 00 00 40 00 00 10 90 FF 9F 4F FF FF FF FF FF FF FF FF FF FF FF 0E
+					39 00 00 40 00 00 02 9C 80
+					39 00 00 40 00 00 02 9D 01
+					39 00 00 40 00 00 04 FF 5A A5 00
+					39 00 00 00 00 00 02 B4 10
+				];
+
+				qcom,mdss-dsi-uir-on-loading-effect-1-command = [
+					/* Loading On 110%~200%*/
+					39 00 00 40 00 00 04 FF 5A A5 76
+					39 00 00 40 00 00 02 80 A9
+					39 00 00 40 00 00 02 81 15
+					39 00 00 40 00 00 04 85 08 00 82
+					39 00 00 40 00 00 10 91 FF E4 FF AF AF FF AF AF AF AF FE AF AF AF D2
+					39 00 00 40 00 00 02 9C 80
+					39 00 00 40 00 00 02 9D 1A
+					39 00 00 40 00 00 04 A8 00 09 09
+					39 00 00 40 00 00 04 FF 5A A5 00
+					15 00 00 00 00 00 02 B4 20
+				];
+				qcom,mdss-dsi-uir-on-loading-effect-2-command = [
+					/* Loading On 110%~200%*/
+					39 00 00 40 00 00 04 FF 5A A5 76
+					39 00 00 40 00 00 02 80 A9
+					39 00 00 40 00 00 02 81 15
+					39 00 00 40 00 00 04 85 08 00 82
+					39 00 00 40 00 00 10 91 FF E4 FF AF AF FF AF AF AF AF FE AF AF AF D2
+					39 00 00 40 00 00 02 9C 80
+					39 00 00 40 00 00 02 9D 1A
+					39 00 00 40 00 00 04 A8 00 09 09
+					39 00 00 40 00 00 04 FF 5A A5 00
+					15 00 00 00 00 00 02 B4 20
+				];
+				qcom,mdss-dsi-uir-on-loading-effect-3-command = [
+					/* Loading On 110%~200%*/
+					39 00 00 40 00 00 04 FF 5A A5 76
+					39 00 00 40 00 00 02 80 A9
+					39 00 00 40 00 00 02 81 15
+					39 00 00 40 00 00 04 85 08 00 82
+					39 00 00 40 00 00 10 91 FF E4 FF FF FF FF FF FF FF FF FE FF FF FF 0E
+					39 00 00 40 00 00 02 9C 80
+					39 00 00 40 00 00 02 9D 1A
+					39 00 00 40 00 00 04 A8 00 09 09
+					39 00 00 40 00 00 04 FF 5A A5 00
+					15 00 00 00 00 00 02 B4 20
+				];
+				qcom,mdss-dsi-uir-off-loading-effect-1-command = [
+					/* Loading On 110% */
+					39 00 00 40 00 00 04 FF 5A A5 76
+					39 00 00 40 00 00 02 80 29
+					39 00 00 40 00 00 02 81 15
+					39 00 00 40 00 00 04 85 08 10 82
+					39 00 00 40 00 00 02 9C 80
+					39 00 00 40 00 00 02 9D 01
+					39 00 00 40 00 00 04 A8 00 10 10
+					39 00 00 40 00 00 10 8F FF 0B 0B AF AF FF AF AF AF AF FE AF AF AF AE
+					39 00 00 40 00 00 04 FF 5A A5 00
+					39 00 00 00 00 00 02 B4 00
+				];
+				qcom,mdss-dsi-uir-off-loading-effect-2-command = [
+					/* Loading On 110% */
+					39 00 00 40 00 00 04 FF 5A A5 76
+					39 00 00 40 00 00 02 80 29
+					39 00 00 40 00 00 02 81 15
+					39 00 00 40 00 00 04 85 08 10 82
+					39 00 00 40 00 00 02 9C 80
+					39 00 00 40 00 00 02 9D 01
+					39 00 00 40 00 00 04 A8 00 10 10
+					39 00 00 40 00 00 10 8F FF 0B 0B AF AF FF AF AF AF AF FE AF AF AF AE
+					39 00 00 40 00 00 04 FF 5A A5 00
+					39 00 00 00 00 00 02 B4 00
+				];
+				qcom,mdss-dsi-uir-off-loading-effect-3-command = [
+					/* Loading On 130% */
+					39 00 00 40 00 00 04 FF 5A A5 76
+					39 00 00 40 00 00 02 80 29
+					39 00 00 40 00 00 02 81 15
+					39 00 00 40 00 00 04 85 08 10 82
+					39 00 00 40 00 00 10 90 FF 9F 4F FF FF FF FF FF FF FF FF FF FF FF 0E
+					39 00 00 40 00 00 02 9C 80
+					39 00 00 40 00 00 02 9D 01
+					39 00 00 40 00 00 04 A8 00 10 10
+					39 00 00 40 00 00 04 FF 5A A5 00
+					39 00 00 00 00 00 02 B4 10
+				];
+
+				qcom,mdss-dsi-loading-effect-1-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-loading-effect-2-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-loading-effect-3-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-loading-effect-4-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-loading-effect-off-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-uir-on-loading-effect-1-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-uir-on-loading-effect-2-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-uir-on-loading-effect-3-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-uir-off-loading-effect-1-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-uir-off-loading-effect-2-command-state = "dsi_hs_mode";
+				qcom,mdss-dsi-uir-off-loading-effect-3-command-state = "dsi_hs_mode";
+

@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+&soc {
+	msm_mmrm: qcom,mmrm {
+		compatible = "qcom,msm-mmrm", "qcom,pebble-mmrm";
+		status = "okay";
+
+		/* MMRM clock threshold */
+		mmrm-peak-threshold = <7000>;
+
+		/* MM Rail info */
+		mm-rail-corners = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0", "lowsvs",
+				  "svs", "svsl1", "nom", "noml1",
+				  "turbo", "turbol1", "turbol3";
+		mm-rail-fact-volt = <32768 34604 34604 34604 36439 40109
+				     43254 46662 49284 50856 54526 64750>;
+
+		/* Scaling factors */
+		scaling-fact-dyn = <31196 35062 35062 39125 39125 47973
+				    56427 66520 74974 80348 93783 138281>;
+		scaling-fact-leak = <769000 846791 846791 929367 929367 1110115 1283589>,
+				    <1493763 1673462 1788478 2089812 3245933>;
+
+		/* Client info
+		 *
+		 * Format: clk_domain, clk_src_id, nom_dyn_pwr, nom_leak_pwr, num_hw_bloc
+		 * Clock source IDs defined in:
+		 *   - dt-bindings/clock/qcom,art-camcc.h (CAM_CC_* clocks)
+		 *   - dt-bindings/clock/qcom,art-videocc.h (VIDEO_CC_* clocks)
+		 *   - dt-bindings/clock/qcom,art-evacc.h (EVA_CC_* clocks)
+		 */
+		mmrm-client-info =
+			<0x1 CAM_CC_CAMNOC_RT_AXI_CLK_SRC 2780890 190252 1>,
+			<0x1 CAM_CC_CSID_CLK_SRC 482018 57213 1>,
+			<0x1 CAM_CC_ICP_0_CLK_SRC 338822 15270 1>,
+			<0x1 CAM_CC_ICP_1_CLK_SRC 338822 15270 1>,
+			<0x1 CAM_CC_IFE_LITE_CLK_SRC 250545 11076 1>,
+			<0x1 CAM_CC_IPE_NPS_CLK_SRC 36896637 541197 1>,
+			<0x1 CAM_CC_JPEG_CLK_SRC 415040 15074 1>,
+			<0x1 CAM_CC_OFE_CLK_SRC	 71290455 659620 1>,
+			<0x1 CAM_CC_TFE_0_CLK_SRC 36873241 295830 1>,
+			<0x1 CAM_CC_TFE_1_CLK_SRC 36873241 295830 1>,
+			<0x1 CAM_CC_TFE_2_CLK_SRC 36873241 295830 1>,
+			<0x1 CAM_CC_FAST_AHB_CLK_SRC 32768 6554 1>,
+			<0x1 CAM_CC_SLOW_AHB_CLK_SRC 58983 11797 1>,
+			<0x1 CAM_CC_CCI_0_CLK_SRC 0 656 1>,
+			<0x1 CAM_CC_CCI_1_CLK_SRC 0 656 1>,
+			<0x1 CAM_CC_CRE_CLK_SRC 5833 787 1>,
+			<0x1 CAM_CC_CSI0PHYTIMER_CLK_SRC 6554 0 1>,
+			<0x1 CAM_CC_CSI1PHYTIMER_CLK_SRC 6554 0 1>,
+			<0x1 CAM_CC_CSI2PHYTIMER_CLK_SRC 6554 0 1>,
+			<0x1 CAM_CC_CSI3PHYTIMER_CLK_SRC 6554 0 1>,
+			<0x1 CAM_CC_CSI4PHYTIMER_CLK_SRC 6554 0 1>,
+			<0x1 CAM_CC_CPHY_RX_CLK_SRC 19661 33424 6>,
+			<0x1 CAM_CC_IFE_LITE_CSID_CLK_SRC 250545 4391 1>,
+			<0x1 CAM_CC_SQPF_CLK_SRC 6554 0 1>,
+			<0x4 VIDEO_CC_MVS0_CLK_SRC 2263679 18613 1>,
+			<0x4 VIDEO_CC_MVS0B_CLK_SRC 6554 0 1>,
+			<0x4 VIDEO_CC_MVS0C_CLK_SRC 8673625 425984 1>,
+			<0x2 EVA_CC_MVS0_CLK_SRC 25666520 358482 1>;
+	};
+};
+

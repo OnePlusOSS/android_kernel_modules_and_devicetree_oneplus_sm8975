@@ -1,0 +1,33 @@
+load("@rules_devicetree//devicetree:devicetree_library.bzl", "devicetree_library")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+load(":define_offload.bzl", "define_offload")
+
+define_offload("sun", "consolidate")
+
+define_offload("sun", "perf")
+
+define_offload("canoe", "consolidate")
+
+define_offload("canoe", "perf")
+
+define_offload("vienna", "consolidate")
+
+define_offload("vienna", "perf")
+
+define_offload("lahaina", "consolidate")
+
+define_offload("lahaina", "perf")
+
+define_offload("art", "consolidate")
+
+define_offload("art", "perf")
+
+define_offload("art16k", "consolidate")
+
+define_offload("art16k", "perf")
+
+devicetree_library(
+    name = "datarmnet_ext_offload_dt_headers",
+    hdrs = glob(["*.h"]),
+    includes = ["."],
+)

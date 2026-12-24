@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "pebble-nfc-sn300.dtsi"
+/ {
+	model = "Qualcomm Technologies, Inc. Pebble SoC";
+	compatible = "qcom,pebble";
+	qcomi,msm-id = <735 0x10000>, <735 0x10001>, <741 0x10000>, <741 0x10001>;
+        qcom,board-id = <0x60108 0x0>, <0x60008 0x0>, <0x30115 0x0>, <0x30015 0x0>;
+};

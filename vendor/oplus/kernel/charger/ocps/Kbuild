@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# ocps/Kbuild — OCPS base kernel module build description (D-04)
+# Symbol name CONFIG_OPLUS_OCPB must match bazel/ocps/Kconfig.ddk (D-05).
+
+obj-$(CONFIG_OPLUS_OCPB) += oplus_ocpb.o
+oplus_ocpb-y := oplus_ocpb.o ocpb_parse.o ocpb_pifo.o ocpb_api.o ocpb_pblb.o
+oplus_ocpb-y += ocpb_rsa_pkcs1_sha256.o ocpb_notify.o ocpb_report.o ocpb_sysfs.o
+oplus_ocpb-y += ocpb_debugfs.o ocpb_patch.o ocpb_index.o ocpb_validate.o
+oplus_ocpb-$(CONFIG_OPLUS_OCPB_TEST_API) += ocpb_test_api.o

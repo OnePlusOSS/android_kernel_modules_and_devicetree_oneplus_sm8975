@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "pebble-wcn7750-bt.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Pebble SoCs";
+	compatible ="qcom,pebble", "qcom,pebble-cdp", "qcom,pebble-mtp", "qcom,mtp",
+	"qcom,pebblep-cdp", "qcom,cdp","qcom,pebblep","qcom,pebble-qrd","qcom,pebblep-qrd", "qcom,qrd",
+	"qcom,pebble-rcm", "qcom,pebblep-rcm","qcom,rcm";
+	qcom,msm-id = <735 0x10000>, <735 0x10001>, <735 0x20000>, <741 0x10000>, <741 0x10001>, <741 0x20000>, <793 0x10000>, <794 0x10000>;
+	qcom,board-id = <0x10008 0x0>, <0x10101 0x0>, <0x1010b 0x0>,
+					<0x10115 0x0>, <0x20115 0x0>, <0x10408 0x0>;
+};

@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+#include "art.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Art v2 SoC";
+	compatible = "qcom,art";
+	qcom,msm-id = <707 0x20000>;
+};
+
+&camcc {
+	compatible = "qcom,art-camcc-v2", "syscon";
+};
+
+&evacc {
+	compatible = "qcom,art-evacc-v2", "syscon";
+};
+
+&gpucc {
+	compatible = "qcom,art-gpucc-v2", "syscon";
+};
+
+&videocc {
+	compatible = "qcom,art-videocc-v2", "syscon";
+};

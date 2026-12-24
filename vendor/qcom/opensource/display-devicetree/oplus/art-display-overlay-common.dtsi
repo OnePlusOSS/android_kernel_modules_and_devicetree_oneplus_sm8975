@@ -1,0 +1,43 @@
+&sde_dsi {
+	qcom,dsi-default-panel = <&dsi_panel_AD296_P_3_A0020_dsc_cmd>;
+	vdd-supply = <&L11B>;
+	pinctrl-names = "panel_active", "panel_suspend";
+	pinctrl-0 = <&sde_te_active &oplus_sde_dsi_active>;
+	pinctrl-1 = <&sde_te_suspend &oplus_sde_dsi_suspend>;
+};
+
+&sde_dsi1 {
+	vdd-supply = <&L11B>;
+};
+
+&dsi_sim_vid {
+	/delete-property/ qcom,esd-check-enabled;
+};
+
+&pmx_sde {
+	oplus_sde_dsi_active: oplus_sde_dsi_active {
+		mux {
+			pins = "gpio210";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio210";
+			drive-strength = <8>;   /* 8 mA */
+			bias-disable = <0>;   /* no pull */
+		};
+	};
+
+	oplus_sde_dsi_suspend: oplus_sde_dsi_suspend {
+		mux {
+			pins = "gpio210";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio210";
+			drive-strength = <2>;   /* 2 mA */
+			bias-pull-down;         /* PULL DOWN */
+		};
+	};
+};

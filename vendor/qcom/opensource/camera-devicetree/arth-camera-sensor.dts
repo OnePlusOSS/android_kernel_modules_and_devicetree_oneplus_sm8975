@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/qcom,art-gcc.h>
+#include <dt-bindings/clock/qcom,art-camcc.h>
+#include <dt-bindings/clock/qcom,art-cambistmclkcc.h>
+#include <dt-bindings/interconnect/qcom,art.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+#include <dt-bindings/clock/qcom,rpmh.h>
+
+
+#include "arth-camera-sensor.dtsi"
+/ {
+	model = "Qualcomm Technologies, Inc. ArtH SoC + CDP, MTP";
+	compatible = "qcom,pebble-cdp", "qcom,arth-cdp", "qcom,cdp",
+		"qcom,pebble-mtp", "qcom,arth-mtp", "qcom,mtp",
+		"qcom,arth", "qcom,pebble";
+	qcom,msm-id = <760 0x10000>;
+	qcom,board-id = <1 0>, <8 0>, <0x50001 0x0>, <0x40008 0x0>, <0x2000B 0x0>;
+};

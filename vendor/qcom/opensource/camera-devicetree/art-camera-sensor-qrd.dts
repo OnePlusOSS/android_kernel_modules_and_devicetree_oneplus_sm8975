@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/qcom,art-gcc.h>
+#include <dt-bindings/clock/qcom,art-camcc.h>
+#include <dt-bindings/clock/qcom,art-cambistmclkcc.h>
+#include <dt-bindings/interconnect/qcom,art.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+#include <dt-bindings/clock/qcom,rpmh.h>
+
+#include "art-camera-sensor-qrd.dtsi"
+/ {
+	model = "Qualcomm Technologies, Inc. art SoC";
+	compatible = "qcom,art", "qcom,artp", "qcom,art-qrd",
+		"qcom,artp-qrd", "qcom,qrd";
+	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
+	qcom,board-id = <0x2000B 0>, <0x2100B 0>, <0x2200B 0>,
+			<0x1002000b 0>, <0x1001000b 0>, <0x1001f 0>,
+			<0x3000b 0x0>;
+};

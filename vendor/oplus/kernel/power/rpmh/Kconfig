@@ -1,0 +1,6 @@
+config OPLUS_FEATURE_RPMH_DECOUPLING
+	tristate "config to decouping rpmh statistics"
+	default m
+	help
+	  This selects to decouping rpmh statistics
+

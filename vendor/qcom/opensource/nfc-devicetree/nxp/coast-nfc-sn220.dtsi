@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+&i2c0 {
+	status = "ok";
+	clock-frequency = <1000000>;
+	#address-cells = <1>;
+	#size-cells = <0>;
+	nq@28 {
+		compatible = "qcom,sn-nci";
+		reg = <0x28>;
+		qcom,sn-irq = <&tlmm 3 0x00>;
+		qcom,sn-ven = <&tlmm 15 0x00>;
+		qcom,sn-clkreq = <&tlmm 2 0x00>;
+		qcom,sn-vdd-1p8-supply = <&L2G_E0>;
+		qcom,sn-vdd-1p8-voltage = <1200000 1200000>;
+		qcom,sn-vdd-1p8-current = <10000>;
+		qcom,sn-szone = "disable";
+		interrupt-parent = <&tlmm>;
+		interrupts = <3 0>;
+		interrupt-names = "nfc_irq";
+	};
+};

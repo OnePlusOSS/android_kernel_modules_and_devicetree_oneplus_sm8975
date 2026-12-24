@@ -1,0 +1,257 @@
+&remoteproc_adsp_glink {
+	qcom,fastrpc {
+		compatible = "qcom,fastrpc";
+		qcom,glink-channels = "fastrpcglink-apps-dsp";
+		qcom,intents = <0x181 64>;
+		qcom,ch-sched-rt;
+		qcom,cb-irq;
+		label = "lpass";
+		memory-region = <&adsp_mem_heap>;
+		qcom,vmids = <22 37>;
+		qcom,rpc-latency-us = <235>;
+		qcom,dsp-iova-format = <1>;
+		instance-id = <0>;
+		dsp-type = <2>;
+		qcom,rootheap-buffer-size = <0x140000>;
+		qcom,rootheap-buffer-count = <3>;
+
+		/* IOMMU Config */
+		#address-cells = <2>;
+		#size-cells = <2>;
+
+		compute-cb@1 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <3>;
+			iommus = <&apps_smmu 0x0C03 0x0080>,
+				 <&apps_smmu 0x0C43 0x0020>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			pd-type = <1>;	/* ROOT_PD */
+		};
+
+		compute-cb@2 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <4>;
+			iommus = <&apps_smmu 0x0C04 0x0080>,
+				 <&apps_smmu 0x0C44 0x0020>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			pd-type = <2>;	/* AUDIO_STATICPD */
+		};
+
+		compute-cb@3 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <5>;
+			iommus = <&apps_smmu 0x0C05 0x0080>,
+				 <&apps_smmu 0x0C45 0x0020>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			qcom,nsessions = <8>;
+			dma-coherent;
+			qcom,iova-best-fit;
+			pd-type = <3>;	/* SENSORS_STATICPD */
+		};
+
+		compute-cb@4 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <6>;
+			iommus = <&apps_smmu 0x0C06 0x0080>,
+				 <&apps_smmu 0x0C46 0x0020>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			pd-type = <7>;	/* USERPD */
+		};
+
+		compute-cb@5 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <7>;
+			iommus = <&apps_smmu 0x0C07 0x0080>,
+				 <&apps_smmu 0x0C47 0x0020>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+			pd-type = <7>;	/* USERPD */
+		};
+
+		compute-cb@6 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <8>;
+			iommus = <&apps_smmu 0x0C08 0x0080>,
+				 <&apps_smmu 0x0C48 0x0020>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+			pd-type = <5>;	/* OIS_STATICPD */
+		};
+	};
+};
+
+/* For extended mappings, generate IOVA over 34-bits only */
+&reserved_memory {
+	fastrpc_far_region: fastrpc_far_region {
+		iommu-addresses = <&fastrpc_far_cb 0x0 0x0 0x3 0xFFFFFFFF>;
+	};
+};
+
+&remoteproc_cdsp_glink {
+	qcom,fastrpc {
+		compatible = "qcom,fastrpc";
+		qcom,glink-channels = "fastrpcglink-apps-dsp";
+		qcom,intents = <0x3fa 64>;
+		qcom,ch-sched-rt;
+		qcom,cb-irq;
+		label = "nsp";
+		qcom,fastrpc-gids = <2908>;
+		qcom,rpc-latency-us = <235>;
+		qcom,single-core-latency-vote;
+		qcom,dsp-iova-format = <1>;
+		instance-id = <0>;
+		dsp-type = <1>;
+		qcom,rootheap-buffer-size = <0x140000>;
+		qcom,rootheap-buffer-count = <4>;
+
+		/* IOMMU Config */
+		#address-cells = <2>;
+		#size-cells = <2>;
+
+		compute-cb@1 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <1>;
+			iommus = <&apps_smmu 0x0801 0x0040>,
+				 <&apps_smmu 0x15C1 0x0000>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			pd-type = <1>;	/* ROOT_PD */
+			ubs = <34>;
+		};
+
+		compute-cb@2 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <2>;
+			iommus = <&apps_smmu 0x0802 0x0040>,
+				 <&apps_smmu 0x15C2 0x0000>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+			pd-type = <7>;	/* USERPD */
+			ubs = <34>;
+		};
+
+		compute-cb@3 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <3>;
+			iommus = <&apps_smmu 0x0803 0x0040>,
+				 <&apps_smmu 0x15C3 0x0000>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+			pd-type = <7>;	/* USERPD */
+			ubs = <34>;
+		};
+
+		compute-cb@4 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <4>;
+			iommus = <&apps_smmu 0x0804 0x0040>,
+				 <&apps_smmu 0x15C4 0x0000>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+			pd-type = <7>;	/* USERPD */
+			ubs = <34>;
+		};
+
+		compute-cb@5 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <5>;
+			iommus = <&apps_smmu 0x0805 0x0040>,
+				 <&apps_smmu 0x15C5 0x0000>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+			pd-type = <7>;	/* USERPD */
+			ubs = <34>;
+		};
+
+		compute-cb@6 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <6>;
+			iommus = <&apps_smmu 0x0806 0x0040>,
+				 <&apps_smmu 0x15C6 0x0000>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+			pd-type = <9>;	/* USER_UNSIGNEDPD_POOL */
+			alloc-size-range = /bits/ 64 <0x4000000 0x3FFFFFFFF>;
+			ubs = <34>;
+		};
+
+		compute-cb@7 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <7>;
+			iommus = <&apps_smmu 0x0807 0x0040>,
+				 <&apps_smmu 0x15C7 0x0000>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+			pd-type = <9>;	/* USER_UNSIGNEDPD_POOL */
+			alloc-size-range = /bits/ 64 <0x1000000 0x3FFFFFFFF>;
+			ubs = <34>;
+		};
+
+		compute-cb@8 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <8>;
+			iommus = <&apps_smmu 0x0808 0x0040>,
+				 <&apps_smmu 0x15C8 0x0000>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+			pd-type = <9>;	/* USER_UNSIGNEDPD_POOL */
+			alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
+			ubs = <34>;
+		};
+
+		compute-cb@9 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <9>;
+			qcom,secure-context-bank;
+			iommus = <&apps_smmu 0x0809 0x0040>,
+				 <&apps_smmu 0x15C9 0x0000>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			qcom,iommu-vmid = <0xA>;	/* VMID_CP_PIXEL */
+			qcom,nsessions = <3>;
+			dma-coherent;
+			qcom,iova-best-fit;
+			pd-type = <6>;	/* CPZ_USERPD */
+			ubs = <34>;
+		};
+
+		fastrpc_far_cb: compute-cb@10 {
+			compatible = "qcom,fastrpc-compute-cb";
+			reg = <12>;
+			iommus = <&apps_smmu 0x080C 0x0040>,
+				 <&apps_smmu 0x15CC 0x0000>;
+			memory-region = <&fastrpc_far_region>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,iova-best-fit;
+			qcom,iova-max-align-shift = <9>; /* Set MAX alignment to 2 MB*/
+			pd-type = <10>;	/* EXT_MAP_PD_TYPE */
+			alloc-size-range = /bits/ 64 <0x0 0x3FFFFFFFF>;
+			ubs = <40>;
+		};
+	};
+};

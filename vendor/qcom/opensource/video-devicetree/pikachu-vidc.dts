@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/clock/qcom,pikachu-gcc.h>
+#include <dt-bindings/interconnect/qcom,pikachu.h>
+#include <dt-bindings/clock/qcom,pikachu-videocc.h>
+#include "pikachu-vidc.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Pikachu";
+	compatible = "qcom,pikachu", "qcom,pikachup", "qcom,idp", "qcom,pikachu-idp",
+		"qcom,pikachup-idp", "qcom,atp", "qcom,pikachu-atp", "qcom,pikachus",
+		"qcom,pikachus-idp", "qcom,pikachups", "qcom,pikachups-atp", "qcom,pikachups-idp";
+	qcom,msm-id = <736 0x10000>, <737 0x10000>, <783 0x10000>, <784 0x10000>;
+	qcom,board-id = <0 0>, <0x10021 0>, <0x10022 0>, <0x10022 1>;
+};

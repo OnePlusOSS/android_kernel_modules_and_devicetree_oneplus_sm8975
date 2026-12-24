@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include "art-gpu.dtsi"
+
+&msm_gpu {
+	compatible = "qcom,adreno-gpu-gen8-11-1", "qcom,kgsl-3d0";
+
+	qcom,gpu-model = "Adreno850v2";
+
+	qcom,chipid = <0x44051401>;
+};
+
+&gmu {
+	qcom,gmu-freq-table = <556000000 RPMH_REGULATOR_LEVEL_LOW_SVS_D3>,
+				<788000000 RPMH_REGULATOR_LEVEL_LOW_SVS>,
+				<825000000 RPMH_REGULATOR_LEVEL_SVS_L1>,
+				<880000000 RPMH_REGULATOR_LEVEL_TURBO>,
+				<917000000 RPMH_REGULATOR_LEVEL_TURBO_L1>;
+};

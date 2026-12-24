@@ -1,0 +1,7 @@
+#include "../oplus_chg.h.dtsi"
+
+#include "oplus-chg-25825-wired.dtsi"
+#include "oplus-chg-25825-bat.dtsi"
+#include "oplus-chg-25825-wls.dtsi"
+#include "oplus-chg-25825-fw.dtsi"
+#include "oplus-chg-25825-dischg.dtsi"
